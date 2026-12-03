@@ -55,17 +55,17 @@
         ['11-entrance-interior','入口內側',[['service','接待及服務資訊',78,78]]]
       ]},
       care:{title:'照護體驗區',frames:[
-        ['04-bedside','一張床旁的視野',[['bed','電動病床',42,79],['mattress','氣墊床',54,56],['physio','化痰機',84,59]]],
-        ['03-wheelchair-video','高背輪椅與影片',[['wheelchair','高背輪椅',34,76],['video','第一視角影片',75,40]]],
-        ['05-extended-films','照護設備與延伸影片牌',[['suction','抽痰機',14,47]]]
+        ['04-bedside','一張床旁的視野',[['bed','電動病床',42,79]]],
+        ['03-wheelchair-video','高背輪椅與影片',[]],
+        ['05-extended-films','照護設備與延伸影片牌',[]]
       ]},
       knowledge:{title:'知識探索區',frames:[
         ['08-knowledge','實體知識掛牌',[['cards','翻開九張知識掛牌',53,64]]]
       ]},
       genesis:{title:'創世故事區',frames:[
-        ['06-founder-art','創辦人三幅畫作',[['paint','放大三幅畫作',54,60]]],
-        ['07-history','40週年沿革與拉報',[['history','放大沿革及拉報',44,54],['beyond','一張床之外的故事',79,55]]],
-        ['05-extended-films','四張延伸影片介紹',[['extended','延伸影片',62,51]]]
+        ['06-founder-art','創辦人三幅畫作',[]],
+        ['07-history','40週年沿革與拉報',[]],
+        ['05-extended-films','四張延伸影片介紹',[]]
       ]}
     }
   };

@@ -66,7 +66,7 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
   }
   function open(isShort=false){
     short=isShort;area=null;frame=0;step=0;backItem=null;
-    show('走進展館',`${heading()}<figure class="x-entry">${photo('09-exterior-entrance','展場入口實景，紅色入口與創世基金會招牌')}<button class="primary" data-x="enter">從紅門進入</button></figure>
+    show('走進展館',`${heading()}<figure class="x-entry">${photo('09-exterior-entrance','展館大門入口實景與創世基金會招牌')}<button class="primary" data-x="enter">從大門進入參觀</button></figure>
       <div class="button-row">${btn('wide','查看展館外觀')}${btn('story','回完整故事體驗')}</div>`);
   }
   function index(){
