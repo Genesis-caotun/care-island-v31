@@ -1,0 +1,27 @@
+.room-stage .hotspot.done:disabled{
+  background:#19241f88;
+  border-color:#303a32;
+  cursor:default;
+  opacity:1;
+}
+.room-stage .hotspot.done:disabled::before{background:none;box-shadow:none}
+.room-stage .hotspot.done:disabled span{
+  background:#29332d;
+  color:#faf6e9;
+  border-color:#49544b;
+}
+.room-stage .hotspot.done:disabled::after{
+  background:#37583f;
+  border:1px solid #ebf3e9;
+  color:#fff;
+}
+.chapter-list .chapter-button.done:disabled{
+  background:#344039;
+  color:#fbf7ea;
+  opacity:1;
+  cursor:default;
+  border-radius:6px;
+  padding-inline:8px;
+}
+.chapter-list .chapter-button.done:disabled img{filter:brightness(.74)}
+.chapter-list .chapter-button.done:disabled :is(small,.badge){color:#e3eadb}
