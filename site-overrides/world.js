@@ -24,7 +24,7 @@
       this.content=content;this.callbacks=callbacks;this.model=IslandModel.build(content);this.meshRenderer=null;
       if(window.CareMeshRenderer){try{this.meshRenderer=new CareMeshRenderer(1,1);this.meshRenderer.setStaticFaces(this.model.faces);}catch(error){this.meshRenderer?.destroy();this.meshRenderer=null;}}
       this.camera=new Camera(canvas.clientWidth,canvas.clientHeight);
-      this.rand=random(10041);this.time='day';this.paused=matchMedia('(prefers-reduced-motion: reduce)').matches;this.peopleVisible=true;this.cargoVisible=true;this.labelsVisible=true;this.linksVisible=false;this.selected=null;this.followId=null;this.bird=false;this.simTime=0;this.frame=0;this.running=true;this.lastStamp=0;this.lastDraw=0;this.lastDiagnostics=0;this.hitFaces=[];this.lastLabels=0;this.tween=null;this.activeNodes=content.times.day.nodes;
+      this.rand=random(10041);this.time='day';this.paused=matchMedia('(prefers-reduced-motion: reduce)').matches;this.peopleVisible=true;this.cargoVisible=true;this.labelsVisible=canvas.clientWidth>700;this.linksVisible=false;this.selected=null;this.followId=null;this.bird=false;this.simTime=0;this.frame=0;this.running=true;this.lastStamp=0;this.lastDraw=0;this.lastDiagnostics=0;this.hitFaces=[];this.lastLabels=0;this.tween=null;this.activeNodes=content.times.day.nodes;
       this.people=this.makePeople();this.van=this.makeVan();this.groundBuffer=document.createElement('canvas');this.dirty=true;this.resize();this.bindControls();this.reducedQuery=matchMedia('(prefers-reduced-motion: reduce)');
       this.reducedQuery.addEventListener('change',e=>{if(e.matches){this.setPaused(true);this.callbacks.onPause?.(true);}});
       this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(canvas);
@@ -161,10 +161,11 @@
       const labels=this.labelElements;if(!labels)return;const occupied=[],mobile=this.width<=700;
       for(const place of this.model.places.slice().sort((a,b)=>Number(b.id===this.selected)-Number(a.id===this.selected))){
         const el=labels.get(place.id);if(!el)continue;
+        const showLabel=this.labelsVisible||(mobile&&(place.id==='museum'||place.id===this.selected));
         const p=this.camera.project([place.x,1.35,place.z+5.8]),w=el.offsetWidth||120,h=el.offsetHeight||31;
         let x=mobile?clamp(p[0]-w/2,5,this.width-w-5):p[0]-w/2,y=p[1]+8;const positions=[0,15,-15,29,-29];
         for(const offset of positions){if(!occupied.some(r=>x<r.x+r.w+3&&x+w+3>r.x&&y+offset<r.y+r.h+3&&y+offset+h+3>r.y)){y+=offset;break;}}
-        const visible=this.labelsVisible&&p[0]>-w*.4&&p[0]<this.width+w*.4&&y>75&&y<this.height-(mobile?90:93);
+        const visible=showLabel&&p[0]>-w*.4&&p[0]<this.width+w*.4&&y>75&&y<this.height-(mobile?90:93);
         el.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;el.setAttribute('aria-hidden',String(!visible));el.tabIndex=visible?0:-1;
         if(visible)occupied.push({x,y,w,h});
       }
@@ -249,3 +250,4 @@
   }
   window.CareIslandWorld=CareIslandWorld;
 })();
+

@@ -1,0 +1,57 @@
+.mobile-dock{display:none}
+#map-tools{display:contents}
+
+@media(max-width:700px){
+  .experience{
+    --mobile-edge:max(12px,env(safe-area-inset-left),env(safe-area-inset-right));
+    --mobile-bottom:max(12px,env(safe-area-inset-bottom));
+    --mobile-dock-space:calc(var(--mobile-bottom) + 66px);
+  }
+  .experience .welcome-card,.experience .island-status{display:none}
+  .experience .island-brand{
+    left:var(--mobile-edge);top:max(12px,env(safe-area-inset-top));
+    gap:8px;padding:7px 11px 7px 7px;border-radius:12px;
+  }
+  .island-brand .brand-symbol{width:36px;height:36px;border-radius:6px;overflow:hidden}
+  .island-brand p{margin-bottom:3px}
+  .island-brand p span{display:none}
+  .experience .island-brand h1{font-size:16px}
+  .mobile-dock{
+    position:absolute;z-index:8;left:var(--mobile-edge);right:var(--mobile-edge);bottom:var(--mobile-bottom);
+    display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px;align-items:stretch;
+    padding:5px;background:#fffdf5;border:1px solid #eeecde;border-radius:15px;
+    box-shadow:0 5px 24px #264c3f29;
+  }
+  .mobile-dock a,.mobile-dock button{
+    min-height:46px;display:flex;justify-content:center;align-items:center;
+    padding:6px 10px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;
+  }
+  .mobile-dock button{min-width:53px}
+  .mobile-dock button[aria-expanded="true"]{background:#e5eddd}
+  .mobile-dock .mobile-story{background:#984e39;color:#fffaf1;gap:5px;text-align:center;line-height:1.35}
+  .mobile-story span{flex:none}
+  .has-panel .mobile-dock{display:none}
+  #map-tools:not(.is-open){display:none}
+  #map-tools.is-open{
+    display:grid;position:absolute;z-index:9;left:var(--mobile-edge);right:var(--mobile-edge);
+    bottom:var(--mobile-dock-space);max-height:calc(100% - var(--mobile-dock-space) - 80px);
+    overflow:auto;overscroll-behavior:contain;gap:8px;padding:10px;
+    border:1px solid #eeecde;border-radius:15px;background:#fffdf5;box-shadow:0 5px 24px #264c3f29;
+  }
+  #map-tools :is(.side-tools,.view-tools,.bottom-tools,.progress-note,.join-floating){
+    position:static;inset:auto;transform:none;width:100%;max-width:none;margin:0;
+    padding:0;border:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;
+  }
+  #map-tools :is(.side-tools,.view-tools,.bottom-tools){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  #map-tools :is(.side-tools,.view-tools,.bottom-tools) button{
+    width:100%;height:auto;min-height:44px;border-radius:8px;
+  }
+  #map-tools .view-tools>span,#map-tools #index-toggle{display:none}
+  #map-tools .join-floating{
+    width:max-content;background:#456d55;color:white;border-radius:9px;padding:6px 11px;
+  }
+  #map-tools .progress-note{flex-wrap:wrap;min-height:32px}
+  #map-tools .progress-note a,#map-tools .progress-note button{min-height:44px;display:inline-flex;align-items:center;margin-left:4px}
+  .place-label[data-place="museum"]{min-height:38px;font-size:12px;background:#fff7e9;border-color:#dfc4a8;color:#714332}
+  .experience .follow-banner{bottom:var(--mobile-dock-space)}
+}
