@@ -52,6 +52,8 @@
   }
   #map-tools .progress-note{flex-wrap:wrap;min-height:32px}
   #map-tools .progress-note a,#map-tools .progress-note button{min-height:44px;display:inline-flex;align-items:center;margin-left:4px}
+  .place-label{min-height:28px;padding:4px 8px;font-size:11px}
+  .place-label .num,.place-label .label-arrow{display:none}
   .place-label[data-place="museum"]{min-height:38px;font-size:12px;background:#fff7e9;border-color:#dfc4a8;color:#714332}
   .experience .follow-banner{bottom:var(--mobile-dock-space)}
 }
