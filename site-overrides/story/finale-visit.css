@@ -14,3 +14,18 @@
   padding: 8px;
   line-height: 1.35;
 }
+
+.finale-invitation {
+  margin: 18px 0;
+  padding: clamp(16px,4vw,28px);
+  border: 1px solid #a4b99e;
+  border-left: 5px solid #3c634b;
+  border-radius: 8px;
+  background: #eaf1e4;
+  color: #253e30;
+  text-align: left;
+}
+.finale-invitation .eyebrow { margin: 0 0 4px; color: #385c43; }
+.finale-invitation h2 { margin: 0; font: 700 clamp(22px,4vw,32px)/1.4 var(--serif); }
+.finale-invitation .finale-visit-details { font-size: .9em; }
+.finale-invitation .primary { min-height: 44px; }

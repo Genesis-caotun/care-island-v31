@@ -113,13 +113,28 @@ window.CareFinale = function({D,engine,h,row,icon,modal,cue,main,download,exhibi
   let endingActions=false;
   function showActions(){endingActions=true;ending();main.querySelector('h1')?.focus({preventScroll:true});}
   function resetMotto(){endingActions=false;}
+  function visitInvitation(){
+    const {title,exhibition,exhibitionMode}=CareExhibitData;
+    const archived=exhibitionMode()==='archive';
+    const {start,end,hours,venue,address}=exhibition;
+    const dates=start.replaceAll('-','/')+'–'+end.slice(5).replaceAll('-','/');
+    const directions='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(address);
+    return `<aside class="finale-invitation" aria-labelledby="visit-invitation-title">
+      <p class="eyebrow">${archived?'實體展覽紀錄':'實體展覽邀請'}</p>
+      <h2 id="visit-invitation-title">${archived?'回到一張床旁':'從螢幕前，走到一張床旁。'}</h2>
+      <p><strong>${h(title)}</strong></p>
+      <p>${archived?'跟著展場照片，回顧植物人的照顧日常。':'到展場坐上高背輪椅，從第一視角看看植物人的照顧日常，再到投票牆，留下一個你最捨不得失去的日常。'}</p>
+      <p class="finale-visit-details">${h(dates)}${archived?'':' · 每日 '+h(hours)}<br>${h(venue)}<br>${h(address)}</p>
+      <div class="button-row">${archived?row('回顧數位展覽','exhibit'):`<a class="primary" href="${h(directions)}" target="_blank" rel="noopener noreferrer">導航到展場</a>`}</div>
+    </aside>`;
+  }
   function ending(){
     if(!endingActions){
-      main.innerHTML=`<section class="final-scene x-motto-stage"><article class="final-paper"><div class="x-motto"><p>因為理解，所以珍惜。<br>因為珍惜，所以同行。</p><small>走近植物人的日常，珍惜自己的生活</small><strong>Walk for Life｜與植同行</strong></div>${row('繼續','reveal-ending')}</article></section>`;return;
+      main.innerHTML=`<section class="final-scene x-motto-stage"><article class="final-paper"><div class="x-motto"><p>因為理解，所以珍惜。<br>因為珍惜，所以同行。</p><small>走近植物人的日常，珍惜自己的生活</small><strong>Walk for Life｜與植同行</strong></div>${visitInvitation()}${row('繼續','reveal-ending','secondary')}</article></section>`;return;
     }
     main.innerHTML=`<section class="final-scene ending-scene"><img class="final-bg" src="./assets/garden.webp" alt="">
-      <article class="final-paper"><h1 tabindex="-1">把日常帶回生活</h1>
-      <div class="ending-actions"><a class="secondary" href="../">回到照護島</a>${row('我的日常收藏冊','journal-open','secondary')}${row('認識實體展覽','exhibit','secondary')}${ext(C.walkURL,'參與 Walk for Life 與植同行')}${row('我想提供一些幫助','help','secondary')}${row('重新收藏日常','recollect','secondary')}${row('重新體驗終章','replay-finale','secondary')}</div></article></section>`;
+      <article class="final-paper"><h1 tabindex="-1">把日常帶回生活</h1>${visitInvitation()}
+      <div class="ending-actions"><a class="secondary" href="../">回到照護島</a>${row('我的日常收藏冊','journal-open','secondary')}${row('參觀數位展覽','exhibit','secondary')}${ext(C.walkURL,'參與 Walk for Life 與植同行')}${row('我想提供一些幫助','help','secondary')}${row('重新收藏日常','recollect','secondary')}${row('重新體驗終章','replay-finale','secondary')}</div></article></section>`;
   }
   function journal(){
     const state=engine.state;
