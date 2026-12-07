@@ -78,7 +78,7 @@
       ready:selected=>selected.length===3
     },
     share:{normalize:raw=>includes(D.shares,raw)?raw:'',change:(state,key,value)=>includes(D.shares,value)?value:null,ready:state=>!!state},
-    access:{normalize:raw=>list(raw,keys(D.access)),change:(seen,key,value)=>includes(D.access,value)?[...new Set([...seen,value])]:null,ready:seen=>seen.length===keys(D.access).length}
+    access:{normalize:raw=>list(raw,keys(D.access)),change:(seen,key,value)=>includes(D.access,value)?[...new Set([...seen,value])]:null,ready:seen=>seen.length>0}
   };
   const API={modules,clockLabels,samples,stageNames,total,support};
   if(typeof module==='object'&&module.exports)module.exports=API;else root.CareModules=API;

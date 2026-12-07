@@ -78,7 +78,7 @@ window.CareV3UI = function({D,engine,h,row,icon,modal,cue,main,download}){
     if(kind==='access'){
       const {title,text,places}=D.access[value];
       const links=places.map(([id,name])=>`<a class="secondary" href="../#${h(id)}" target="_blank" rel="noopener noreferrer">${h(name)}</a>`).join('');
-      modal(title,`<p>${h(text)}</p><div class="button-row">${links}</div>`);
+      modal(title,`<p>${h(text)}</p><div class="button-row">${links}${row('繼續故事','continue-participation')}</div>`);
     }
     if(kind==='visit')document.querySelector('#visit-line')?.focus({preventScroll:true});
   }

@@ -197,6 +197,12 @@
       if(engine.canUnlock){engine.startFinale();return;}
       modal('第六扇門',`${icon('door-locked')}<p>你已收藏 ${engine.count} / 5 段日常。五件物品的故事都收好後，門縫會亮起一道光。</p>${row('回房間','close','secondary')}`);
     },
+    'continue-participation'(){
+      if(engine.scene?.module!=='access'||!engine.canAdvance)return;
+      closeModal();
+      engine.next();
+      $('#line-text')?.focus({preventScroll:true});
+    },
     'change-view'(){engine.next();$('#line-text')?.focus({preventScroll:true});},
     'final-bedside'(){engine.returnToBedside();},
     'final-next'(){
