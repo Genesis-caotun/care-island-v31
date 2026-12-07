@@ -180,10 +180,25 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
   function reflect(){
     step=1;show('你想帶走哪一段日常？',`${voteEditor()}<div class="button-row">${btn('closing','繼續到結語')}${btn('index','返回展區')}</div>`);
   }
+  function visitInvitation(){
+    const {title,exhibition,exhibitionMode}=E;
+    const archived=exhibitionMode()==='archive';
+    const {start,end,hours,venue,address}=exhibition;
+    const dates=start.replaceAll('-','/')+'–'+end.slice(5).replaceAll('-','/');
+    const directions='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(address);
+    return `<aside class="finale-invitation" aria-labelledby="short-visit-invitation-title">
+      <p class="eyebrow">${archived?'實體展覽紀錄':'實體展覽邀請'}</p>
+      <h2 id="short-visit-invitation-title">${archived?'回到一張床旁':'從螢幕前，走到一張床旁。'}</h2>
+      <p><strong>${h(title)}</strong></p>
+      <p>${archived?'跟著展場照片，回顧植物人的照顧日常。':'到展場坐上高背輪椅，從第一視角看看植物人的照顧日常，再到投票牆，留下一個你最捨不得失去的日常。'}</p>
+      <p class="finale-visit-details">${h(dates)}${archived?'':' · 每日 '+h(hours)}<br>${h(venue)}<br>${h(address)}</p>
+      <div class="button-row">${archived?btn('index','回顧數位展覽'):`<a class="primary" href="${h(directions)}" target="_blank" rel="noopener noreferrer">導航到展場</a>`}</div>
+    </aside>`;
+  }
   function nextEnding(){
     if(step<=1){step=2;show('把日常帶回生活',`${E.shortClosing.map(x=>`<p>${x}</p>`).join('')}${btn('closing','繼續')}`);return;}
     if(step===2){step=3;show('與植同行',`${motto()}${btn('closing','完成參觀')}`);return;}
-    show('帶一份珍惜回去',`<p>你可以從想做的一件小事開始。</p><div class="button-row">${row('我的日常收藏冊','journal-open','secondary')}${short?'':btn('story','進入完整故事體驗')}${link(E.campaign.url,'參與與植同行')}<a class="secondary" href="../">回照護島</a></div>`);
+    show('帶一份珍惜回去',`<p>你可以從想做的一件小事開始。</p>${short?visitInvitation():''}<div class="button-row">${row('我的日常收藏冊','journal-open','secondary')}${short?'':btn('story','進入完整故事體驗')}${link(E.campaign.url,'參與與植同行')}<a class="secondary" href="../">回照護島</a></div>`);
   }
   function motto(){
     return `<div class="x-motto"><p>${E.motto[0]}<br>${E.motto[1]}</p><strong>${E.campaign.name}</strong><small>${E.motto[2]}</small></div>`;
