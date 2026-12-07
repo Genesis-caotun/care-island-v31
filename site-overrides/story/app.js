@@ -30,6 +30,11 @@
   const {renderModule,update,image}=CareV3UI({D,engine,h,row,icon,modal,cue,main,download});
   const exhibit=CareExhibit({engine,h,row,modal,returnStory(){
     closeModal();
+    const url=new URL(location.href);
+    if(url.searchParams.get('mode')==='exhibit'){
+      url.searchParams.delete('mode');
+      history.replaceState(null,'',url);
+    }
     if(engine.state.screen==='landing'){
       if(engine.state.active||engine.state.prologueDone)engine.resume();
       else engine.startPrologue();
@@ -41,8 +46,9 @@
   const toast=message=>{const t=$('#toast');t.textContent=message;t.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.hidden=true,3800);};
   function closeModal(){dialog.close();opener?.focus?.({preventScroll:true});}
   function modal(title,body,bind,kicker='植物人照顧故事館'){
-    if(!dialog.open)opener=document.activeElement;$('#dialog-kicker').textContent=kicker;$('#dialog-body').innerHTML=`<h2 id="dialog-title">${h(title)}</h2>${body}`;
-    if(!dialog.open)dialog.showModal();syncMusic();bind?.();$('#dialog-close').focus({preventScroll:true});
+    if(!dialog.open)opener=document.activeElement;$('#dialog-kicker').textContent=kicker;$('#dialog-body').innerHTML=`<h2 id="dialog-title" tabindex="-1">${h(title)}</h2>${body}`;
+    const close=$('#dialog-close');close.hidden=false;close.setAttribute('aria-label','關閉視窗');
+    if(!dialog.open)dialog.showModal();syncMusic();bind?.();close.focus({preventScroll:true});
   }
   const museumSVG=`<svg class="museum-emblem" viewBox="0 0 480 320" aria-hidden="true"><ellipse cx="240" cy="276" rx="222" ry="30" fill="#96a783" opacity=".35"/><path d="M44 254h392l-27 29H70Z" fill="#c2b18d"/><path d="M72 141h336v115H72Z" fill="#f6ecd8" stroke="#b8bba1" stroke-width="3"/><path d="m43 140 77-80h240l77 80Z" fill="#ac5b43" stroke="#815540" stroke-width="4"/><path d="m120 60 31-24h171l38 24Z" fill="#bd7454"/><path d="M184 257V153h112v104" fill="#985442" stroke="#e9d7b6" stroke-width="8"/><path d="M240 155v100" stroke="#d6ad83" stroke-width="3"/><circle cx="226" cy="205" r="4" fill="#f2d693"/><circle cx="252" cy="205" r="4" fill="#f2d693"/><path d="M99 170h58v55H99Zm224 0h58v55h-58Z" fill="#9ebabc" stroke="#d4d2b8" stroke-width="7"/><path d="M128 170v55m225-55v55" stroke="#e9e0c6" stroke-width="5"/><path d="M166 151h148" stroke="#bd8f62" stroke-width="8"/><path d="M204 115v-17l36 9 36-9v17l-36 10Z" fill="#eee5c8"/><path d="M240 108v18" stroke="#bca079" stroke-width="2"/><path d="M180 260h120v10H180Zm-12 10h144v11H168Z" fill="#e8ddc1"/><path d="M54 213q-38-65 2-89 44 11 11 89Zm374 0q-38-65 2-89 44 11 11 89Z" fill="#7f9d71"/><path d="M58 209v51m373-51v51" stroke="#9e835d" stroke-width="7"/></svg>`;
   function landing(){
@@ -253,7 +259,9 @@
     if(el.id==='pledge')engine.stepFinale({pledge:el.value},false);
     if(el.id==='visit-line'){engine.updateModule('text',el.value,true);const next=$('.module-next button');if(next)next.disabled=!engine.canAdvance;}
   });
-  $('#room-nav').addEventListener('click',pause);$('#journal-nav').addEventListener('click',journal);$('#settings-nav').addEventListener('click',settings);$('#info-nav').addEventListener('click',info);$('#dialog-close').addEventListener('click',closeModal);
+  $('#room-nav').addEventListener('click',pause);$('#journal-nav').addEventListener('click',journal);$('#settings-nav').addEventListener('click',settings);$('#info-nav').addEventListener('click',info);
+  $('#dialog-close').addEventListener('click',()=>{if(!exhibit.goBack())closeModal();});
+  dialog.addEventListener('cancel',event=>{if(exhibit.goBack())event.preventDefault();});
   dialog.addEventListener('close',()=>{if(!dialog.open){$('#dialog-body').replaceChildren();syncMusic();}});
   document.addEventListener('keydown',event=>{if(dialog.open||engine.scene?.black)return;const el=event.target;if(el.closest('button,a,input,textarea,select,summary'))return;if(engine.state.screen==='scene'){if(event.key==='ArrowRight'||event.key==='Enter'||event.key===' '){event.preventDefault();engine.next();}if(event.key==='ArrowLeft'){event.preventDefault();engine.previousLine();}if(event.key==='Escape'){event.preventDefault();pause();}}});
   engine.subscribe(render);render();
@@ -262,4 +270,5 @@
   // Read-only status is reflected in DOM for accessibility and browser QA; no user reflection is exported.
   document.addEventListener('error',event=>{if(event.target.tagName==='IMG'){event.target.alt='插畫暫時無法載入；請使用下方物件清單繼續。';event.target.classList.add('broken-image');}},true);
 })();
+
 

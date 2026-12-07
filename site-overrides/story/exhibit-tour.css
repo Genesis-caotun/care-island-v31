@@ -1,0 +1,94 @@
+#story-dialog[open]:has(.x-short) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#story-dialog:has(.x-short) #dialog-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+#story-dialog:has(.x-short) :is(.modal-heading, h2, .x-story-footer) {
+  flex: none;
+}
+#story-dialog .x-short {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 4px 8px;
+}
+#dialog-close[hidden] { display: none; }
+.x-story-footer {
+  display: grid;
+  justify-items: center;
+  border-top: 1px solid #d9dfce;
+  padding-top: 10px;
+}
+.x-story-footer button { min-height: 44px; }
+.x-founder-poster,.x-film-poster { margin: 0; }
+.x-founder-poster img,.x-film-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.x-film-poster { position: relative; }
+.x-photo-target,.x-film-qr {
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  width: var(--width);
+  height: var(--height);
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+}
+.x-photo-target:hover,.x-photo-target:focus-visible,.x-film-qr:hover,.x-film-qr:focus-visible {
+  border-color: #fff8de;
+  box-shadow: 0 0 0 2px #314d3b;
+}
+.x-founder-target {
+  --left: 43%;
+  --top: 25%;
+  --width: 15%;
+  --height: 15%;
+}
+.x-founder-target span {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fcf8ed;
+  color: #293f35;
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  font-size: 14px;
+  pointer-events: none;
+}
+.x-film-target {
+  --top: 42%;
+  --width: 15%;
+  --height: 12%;
+  transform: translateX(-50%);
+}
+.x-film-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+.x-film-grid button {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  border: 1px solid #ced9c7;
+  border-radius: 8px;
+  background: #fdfaf0;
+  text-align: left;
+  padding: 6px;
+}
+.x-film-grid img { display:block;width:100%;height:auto;border-radius:4px; }
+.x-film-grid span { color:#293f35;padding:0 4px 4px;font-size:15px;line-height:1.5; }

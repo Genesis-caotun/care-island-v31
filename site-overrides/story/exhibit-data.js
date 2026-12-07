@@ -46,7 +46,12 @@
       ['夜間照護','夜間依照護計畫持續留意需要。']
     ],
     careSchedule:[],
-    extendedFilms:[{title:null,url:null},{title:null,url:null},{title:null,url:null},{title:null,url:null}],
+    extendedFilms:[
+      {title:'一個家庭，如何面對突如其來的改變？',file:'extended-film-01',url:'https://www.youtube.com/watch?v=QqGYqca79eg',sceneX:34,qr:[69,29,27,40]},
+      {title:'無法自行洗澡，如何有尊嚴地沐浴？',file:'extended-film-02',url:'https://www.youtube.com/watch?v=JcBw0sO2zes',sceneX:51,qr:[40,28,26,40]},
+      {title:'漫長照顧的路，可以不再孤單嗎？',file:'extended-film-03',url:'https://www.youtube.com/watch?v=3PY2MY0uKGA',sceneX:68,qr:[69,29,27,39]},
+      {title:'守護生命尊嚴，看見未來希望。',file:'extended-film-04',url:'https://www.youtube.com/watch?v=482IBGXEe98',sceneX:85,qr:[39,30,21,31]}
+    ],
     artworks:[{title:null},{title:null},{title:null}],
     areas:{
       reception:{title:'接待互動區',frames:[
@@ -79,3 +84,4 @@
   const api=Object.freeze({...data,exhibitionMode});
   if(typeof module==='object'&&module.exports)module.exports=api;else root.CareExhibitData=api;
 })(typeof window==='undefined'?globalThis:window);
+

@@ -6,6 +6,8 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
   const res=`<a class="secondary" href="../#care">認識創世的安養與到宅服務</a>`;
   const btn=(action,label,value='',extra='')=>`<button class="secondary" data-x="${action}" data-id="${h(value)}" ${extra}>${h(label)}</button>`;
   let short=false,area=null,frame=0,step=0,zoomItem=null,backItem=null;
+  let page=null;
+  const history=[];
   const draft=()=>({value:engine.state.exhibitVote,note:engine.state.exhibitNote,pledge:engine.state.exhibitPledge});
   const privacy='選擇、留言及約定只儲存在目前裝置的瀏覽器。';
   function video(id){
@@ -60,19 +62,47 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
       <p class="x-tag">${{open:'開展中',archive:'展覽紀錄',upcoming:'展覽預告'}[mode]}</p><h3>${h(E.theme)}</h3><p>植物人照顧故事展</p>
       <p>${e.start.replaceAll('-','/')}–${e.end.replaceAll('-','/')} · ${mode==='archive'?'展期開放時間':'每日'} ${e.hours}<br>${e.venue} · ${e.address}</p>`;
   }
-  function show(title,body){
-    modal(title,`<section class="x-shell">${body}</section>`,null,short?'短版數位展覽':'用照片走進展場');
-    document.getElementById('story-dialog').scrollTop=0;
+  function show(title,body,key){
+    const previous=document.querySelector('#story-dialog[open] .x-short');
+    if(short&&page&&previous){
+      history.push({...page,content:previous,scroll:previous.scrollTop,focus:document.activeElement});
+    }
+    display(title,body);
+    page={title,key,area,frame,step,zoomItem,backItem};
+  }
+  function display(title,body){
+    const footer=short?`<div class="x-story-footer">${btn('story','回完整故事體驗')}</div>`:'';
+    modal(title,`<section class="x-shell${short?' x-short':''}">${body}</section>${footer}`,null,short?'短版數位展覽':'用照片走進展場');
+    const dialog=document.getElementById('story-dialog');
+    dialog.scrollTop=0;
+    const close=document.getElementById('dialog-close');
+    close.hidden=short&&!history.length;
+    close.setAttribute('aria-label',short?'返回上一頁':'關閉視窗');
+    if(close.hidden)dialog.querySelector('h2')?.focus({preventScroll:true});
+  }
+  function goBack(key){
+    if(!short||!document.querySelector('#story-dialog[open] .x-short'))return false;
+    const index=key?history.findLastIndex(entry=>entry.key===key):history.length-1;
+    if(index<0)return !key;
+    const previous=history[index];
+    history.length=index;
+    ({area,frame,step,zoomItem,backItem}=previous);
+    display(previous.title,'');
+    document.querySelector('.x-short').replaceWith(previous.content);
+    previous.content.scrollTop=previous.scroll;
+    if(previous.content.contains(previous.focus))previous.focus.focus({preventScroll:true});
+    page=previous;
+    return true;
   }
   function open(isShort=false){
-    short=isShort;area=null;frame=0;step=0;backItem=null;
+    short=isShort;area=null;frame=0;step=0;backItem=null;zoomItem=null;page=null;history.length=0;
     show('走進展館',`${heading()}<figure class="x-entry">${photo('09-exterior-entrance','展館大門入口實景與創世基金會招牌')}<button class="primary" data-x="enter">從大門進入參觀</button></figure>
-      <div class="button-row">${btn('wide','查看展館外觀')}${btn('story','回完整故事體驗')}</div>`);
+      <div class="button-row">${btn('wide','查看展館外觀')}${short?'':btn('story','回完整故事體驗')}</div>`,'entrance');
   }
   function index(){
     area=null;
     show('選一個展區',`<div class="x-index">${Object.entries(E.areas).map(([key,zone])=>`<button data-x="area" data-id="${key}">${photo(zone.frames[0][0],zone.frames[0][1])}<strong>${zone.title}</strong></button>`).join('')}</div>
-      <div class="button-row">${btn('entrance','回入口')}${short?row('留下我的展覽感想','x-reflect'):row('回完整故事','close')}</div>`);
+      <div class="button-row">${btn('entrance','回入口')}${short?row('留下我的展覽感想','x-reflect'):row('回完整故事','close')}</div>`,'index');
   }
   function renderArea(id,index=0){
     const zone=E.areas[id];
@@ -80,9 +110,23 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
     area=id;frame=index;
     const [file,title,hotspots]=zone.frames[index];
     const spots=short&&(id==='care'||id==='genesis')?[]:hotspots;
+    const founder=short&&id==='genesis'&&file==='06-founder-art';
+    const films=short&&id==='genesis'&&file==='05-extended-films';
+    const founderTarget=founder?`<button class="x-photo-target x-founder-target" data-x="founder" aria-label="放大創辦人簡介"><span>放大簡介</span></button>`:'';
+    const filmTargets=films?E.extendedFilms.map((f,i)=>`<button class="x-photo-target x-film-target" style="--left:${f.sceneX}%" data-x="film" data-id="${i}" aria-label="放大影片牌：${h(f.title)}"></button>`).join(''):'';
     show(zone.title,`<div class="x-tabs" aria-label="展區照片">${zone.frames.map((f,i)=>btn('frame',f[1],i,'aria-pressed="'+(i===index)+'"')).join('')}</div>
-      <figure class="x-scene">${photo(file,title)}${spots.map(([key,label,x,y],i)=>`<button class="x-spot" style="--x:${x}%;--y:${y}%" data-x="item" data-id="${key}" aria-label="${h(label)}"><b>${i+1}</b><span>${h(label)}</span></button>`).join('')}</figure>
-      <div class="button-row">${id==='care'?btn('item','探索植物人的一天','day'):''}${btn('index','全部展區')}${short?row('留下我的展覽感想','x-reflect'):row('回完整故事','close')}</div>`);
+      <figure class="x-scene">${photo(file,title)}${founderTarget}${filmTargets}${spots.map(([key,label,x,y],i)=>`<button class="x-spot" style="--x:${x}%;--y:${y}%" data-x="item" data-id="${key}" aria-label="${h(label)}"><b>${i+1}</b><span>${h(label)}</span></button>`).join('')}</figure>
+      ${films?`<div class="x-film-grid" aria-label="四張延伸影片介紹">${E.extendedFilms.map((f,i)=>`<button data-x="film" data-id="${i}" aria-label="放大：${h(f.title)}">${photo(f.file,'')}<span>${h(f.title)}</span></button>`).join('')}</div>`:''}
+      <div class="button-row">${id==='care'?btn('item','探索植物人的一天','day'):''}${btn('index','全部展區')}${short?row('留下我的展覽感想','x-reflect'):row('回完整故事','close')}</div>`,'area');
+  }
+  function openFilm(id){
+    const film=E.extendedFilms[id];
+    if(!film)return;
+    const [left,top,width,height]=film.qr;
+    show(film.title,`<figure class="x-film-poster">
+      ${photo(film.file,'一張床之外的故事｜'+film.title)}
+      <a class="x-film-qr" href="${h(film.url)}" target="_blank" rel="noopener noreferrer" aria-label="點選 QR Code，前往 YouTube 觀看：${h(film.title)}" style="--left:${left}%;--top:${top}%;--width:${width}%;--height:${height}%"></a>
+      </figure><div class="button-row">${link(film.url,'前往 YouTube 觀看')}</div>`,'film');
   }
   const equipment={
     bed:['電動病床','04-bedside','以專業照護需要安排床面與姿勢。'],
@@ -139,19 +183,22 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
   function nextEnding(){
     if(step<=1){step=2;show('把日常帶回生活',`${E.shortClosing.map(x=>`<p>${x}</p>`).join('')}${btn('closing','繼續')}`);return;}
     if(step===2){step=3;show('與植同行',`${motto()}${btn('closing','完成參觀')}`);return;}
-    show('帶一份珍惜回去',`<p>你可以從想做的一件小事開始。</p><div class="button-row">${row('我的日常收藏冊','journal-open','secondary')}${btn('story','進入完整故事體驗')}${link(E.campaign.url,'參與與植同行')}<a class="secondary" href="../">回照護島</a></div>`);
+    show('帶一份珍惜回去',`<p>你可以從想做的一件小事開始。</p><div class="button-row">${row('我的日常收藏冊','journal-open','secondary')}${short?'':btn('story','進入完整故事體驗')}${link(E.campaign.url,'參與與植同行')}<a class="secondary" href="../">回照護島</a></div>`);
   }
   function motto(){
     return `<div class="x-motto"><p>${E.motto[0]}<br>${E.motto[1]}</p><strong>${E.campaign.name}</strong><small>${E.motto[2]}</small></div>`;
   }
   function selectAction(element){
     const {x,id}=element.dataset;
-    if(x==='enter'||x==='index'){index();return;}
-    if(x==='entrance'){open(short);return;}
+    if(x==='enter'){index();return;}
+    if(x==='index'){if(!goBack('index'))index();return;}
+    if(x==='entrance'){if(!goBack('entrance'))open(short);return;}
     if(x==='area'){renderArea(id);return;}
     if(x==='frame'){renderArea(area,Number(id));return;}
     if(x==='item'){item(id);return;}
-    if(x==='back'){area?renderArea(area,frame):index();return;}
+    if(x==='back'){if(!goBack('area'))area?renderArea(area,frame):index();return;}
+    if(x==='founder'){show('創辦人的藝術世界',`<figure class="x-founder-poster">${photo('founder-intro','創辦人曹慶簡介：一根棉花棒，畫出生命的風景')}</figure>`,'founder');return;}
+    if(x==='film'){openFilm(Number(id));return;}
     if(x==='closing'){if(step===1)saveVote(document.querySelector('#x-vote-form'));nextEnding();return;}
     if(x==='story'){returnStory();return;}
     if(x==='task'){
@@ -168,7 +215,7 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
       const image=photo(x==='wide'?'10-exterior-wide':id,'展場照片放大');
       show('展場照片放大',`<div class="x-enlarged">${image}</div>${btn('zoom-back','返回')}`);
     }
-    if(x==='zoom-back'){zoomItem?item(zoomItem):open(short);}
+    if(x==='zoom-back'&&!goBack()){zoomItem?item(zoomItem):open(short);}
   }
   function saveVote(form){
     if(!form)return false;
@@ -189,5 +236,6 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
       e.target.querySelector('#x-vote-status').textContent=' 已儲存在這個裝置。';
     });
   }
-  return {open,reflect,bind,video,motto,heading,voteEditor};
+  return {open,reflect,bind,video,motto,heading,voteEditor,goBack};
 };
+
