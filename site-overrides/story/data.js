@@ -4,8 +4,8 @@
   const chapters=[
     {id:'S01',title:'放學後的約定',theme:'自由行動',object:'球鞋',asset:'shoes',available:true,x:33.5,y:86.5,description:'那雙總是沾滿灰塵的鞋，記得放學以後的路。'},
     {id:'S02',title:'今天吃什麼？',theme:'品嘗美食',object:'便當盒',asset:'lunch',available:false,x:58.2,y:45.7,description:'一起吃飯的日子，也藏著平凡的幸福。'},
-    {id:'S03',title:'未讀的訊息',theme:'與人交流',object:'手機',asset:'phone',available:false,x:79.5,y:46.3,description:'有些話，想留到下一次見面再說。'},
-    {id:'S04',title:'又在等我吃飯',theme:'擁抱家人',object:'全家福',asset:'photo',available:false,x:72.2,y:21.3,description:'那句「出來吃飯了」，一直都在家裡。'},
+    {id:'S03',title:'未讀的訊息',theme:'與人交流',object:'手機',asset:'phone',available:false,x:25.5,y:61.2,description:'有些話，想留到下一次見面再說。'},
+    {id:'S04',title:'又在等我吃飯',theme:'擁抱家人',object:'全家福',asset:'photo',available:false,x:17.3,y:36.5,description:'那句「出來吃飯了」，一直都在家裡。'},
     {id:'S05',title:'畢業以後',theme:'探索世界',object:'旅行筆記',asset:'notebook',available:false,x:77.7,y:29.1,description:'筆記裡的遠方，還有好多以後想做的事。'}
   ];
   const equipment=[
@@ -48,3 +48,4 @@
   const data={CONFIG,chapters,equipment,ACTIVITY,scenes,stories,destinations,roomLights,characters};
   if(typeof module==='object'&&module.exports)module.exports=data;else root.CareStoryData=data;
 })(typeof window!=='undefined'?window:globalThis);
+

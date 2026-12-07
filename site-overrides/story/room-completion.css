@@ -25,3 +25,22 @@
 }
 .chapter-list .chapter-button.done:disabled img{filter:brightness(.74)}
 .chapter-list .chapter-button.done:disabled :is(small,.badge){color:#e3eadb}
+
+
+.room-stage[data-count="5"] > img,
+.final-scene.night-door .final-bg {
+  filter: none;
+}
+.room-stage[data-count="5"]::before,
+.room-stage[data-count="5"]::after,
+.final-scene.night-door::before {
+  content: none;
+}
+@media (max-width: 700px) {
+  /* Keep taps aligned to the painted objects on small screens. */
+  .room-stage .hotspot[data-chapter="S03"],
+  .room-stage .hotspot[data-chapter="S04"] {
+    left: var(--object-x);
+    top: var(--object-y);
+  }
+}

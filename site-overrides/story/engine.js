@@ -45,7 +45,7 @@
         return {...r,line:maps[r.sceneId]?.[r.line]??r.line};
       };
       const s=fresh();s.prologueDone=raw.prologueDone===true;s.prologue=safeRecord(raw.prologue,'P');
-      for(const id of ids){const r=raw.stories?.[id];if(r?.completed===true)s.stories[id]={...safeRecord(migrate(r,id),id),completed:true,completedAt:typeof r.completedAt==='string'?r.completedAt:null};if(raw.drafts?.[id])s.drafts[id]=safeRecord(migrate(raw.drafts[id],id),id);}
+      for(const id of ids){const r=raw.stories?.[id];if(r?.completed===true)s.stories[id]={...safeRecord(migrate(r,id),id),completed:true,completedAt:typeof r.completedAt==='string'?r.completedAt:null};if(r?.completed!==true&&typeof r?.reflection==='string')s.stories[id].reflection=r.reflection.slice(0,500);if(raw.drafts?.[id])s.drafts[id]=safeRecord(migrate(raw.drafts[id],id),id);}
       if(raw.active==='P')s.active='P';else if(ids.includes(raw.active)&&!s.stories[raw.active].completed&&s.drafts[raw.active]&&s.prologueDone&&D.chapters.find(c=>c.id===raw.active)?.available)s.active=raw.active;
       s.lastCompleted=ids.includes(raw.lastCompleted)&&s.stories[raw.lastCompleted].completed?raw.lastCompleted:ids.find(id=>s.stories[id].completed)||null;
       if(['hub','landing','completed','scene','finale','ending'].includes(raw.screen))s.screen=raw.screen;
@@ -55,7 +55,9 @@
       if(ids.every(id=>s.stories[id].completed)){
         const f=raw.finale;
         if(f&&Number.isInteger(f.step)&&f.step>=0&&f.step<=12)s.finale={step:f.step,visit:['sit','life','room'].includes(f.visit)?f.visit:null,value:ids.includes(f.value)?f.value:null,pledge:typeof f.pledge==='string'?f.pledge.slice(0,500):''};
-        s.finalDone=raw.finalDone===true;s.valueChoice=typeof raw.valueChoice==='string'?raw.valueChoice.slice(0,100):null;s.pledge=typeof raw.pledge==='string'?raw.pledge.slice(0,500):'';}
+        s.finalDone=raw.finalDone===true;}
+      s.valueChoice=ids.includes(raw.valueChoice)?raw.valueChoice:null;
+      s.pledge=typeof raw.pledge==='string'?raw.pledge.slice(0,500):'';
       if((s.screen==='finale'&&!s.finale)||(s.screen==='ending'&&!s.finalDone))s.screen=s.prologueDone?'hub':'landing';
       s.exhibitVote=ids.includes(raw.exhibitVote)?raw.exhibitVote:null;
       s.exhibitNote=typeof raw.exhibitNote==='string'?raw.exhibitNote.slice(0,500):'';
@@ -112,7 +114,7 @@
         this.save();return true;
       }
       editFinal(value,pledge){
-        if(!this.state.finalDone)return false;
+        if(!this.state.finalDone&&!this.state.valueChoice&&!this.state.pledge)return false;
         this.state.valueChoice=ids.includes(value)?value:null;
         this.state.pledge=String(pledge).slice(0,500);this.emit();return true;
       }
@@ -120,7 +122,14 @@
       resume(){this.state.screen=this.state.active&&this.record?'scene':this.state.prologueDone?'hub':'landing';this.emit();}
       landing(){this.state.screen='landing';this.emit();}
       hub(){this.state.screen=this.state.prologueDone?'hub':'landing';this.state.active=null;this.emit();}
-      startStory(id,replay=false){if(!D.chapters.find(c=>c.id===id)?.available||!story(id)?.start||!this.state.prologueDone||this.state.stories[id]?.completed)return false;if(replay||!this.state.drafts[id])this.state.drafts[id]=emptyRecord(first(id));this.state.active=id;this.state.screen='scene';this.emit();return true;}
+      recollect(){
+        if(!this.state.finalDone||this.state.screen!=='ending'||!this.canUnlock)return false;
+        for(const id of ids)this.state.stories[id]={completed:false,reflection:this.state.stories[id].reflection||''};
+        Object.assign(this.state,{drafts:{},lastCompleted:null,finalDone:false,finale:null});
+        this.hub();
+        return true;
+      }
+      startStory(id,replay=false){if(!D.chapters.find(c=>c.id===id)?.available||!story(id)?.start||!this.state.prologueDone||this.state.stories[id]?.completed)return false;if(replay||!this.state.drafts[id])this.state.drafts[id]={...emptyRecord(first(id)),reflection:this.state.stories[id].reflection||''};this.state.active=id;this.state.screen='scene';this.emit();return true;}
       next(){if(!this.scene)return false;if(!this.atEnd){this.record.line++;this.emit();return true;}if(!this.canAdvance)return false;const next=this.scene.next;if(next==='HUB'){this.state.prologueDone=true;this.state.active=null;this.state.screen='hub';}else{if(!D.scenes[next])return false;this.record.sceneId=next;this.record.line=0;}this.emit();return true;}
       previousLine(){if(this.scene&&this.record.line>0){this.record.line--;this.emit();return true;}return false;}
       choose(id){if(!this.scene||!this.atEnd)return false;const c=this.scene.choices?.find(c=>c.id===id);if(!c)return false;this.record.choices[c.set[0]]=c.set[1];this.record.sceneId=c.next;this.record.line=0;this.emit();return true;}
@@ -129,7 +138,7 @@
       interact(key,id){if(this.scene?.interaction!=='component'||!this.atEnd||this.scene.component!==key||!this.scene.items.includes(id))return false;const list=this.record.interactionState.components[key]??=[];if(!list.includes(id))list.push(id);this.emit();return true;}
       setReflection(text){if(this.scene?.interaction!=='reflection')return false;this.record.reflection=String(text).slice(0,500);this.save();return true;}
       finish(text=''){const id=this.state.active;if(!ids.includes(id)||this.scene?.interaction!=='reflection'||!this.atEnd||!this.requirementsMet)return false;this.state.stories[id]={...clone(this.record),reflection:String(text).trim().slice(0,500),completed:true,completedAt:this.now()};delete this.state.drafts[id];this.state.lastCompleted=id;this.state.active=null;this.state.screen='completed';this.emit();return true;}
-      editReflection(text,id=this.state.lastCompleted||'S01'){if(!this.state.stories[id]?.completed)return false;this.state.stories[id].reflection=String(text).slice(0,500);this.emit();return true;}
+      editReflection(text,id=this.state.lastCompleted||'S01'){if(!this.state.stories[id]?.completed&&!this.state.stories[id]?.reflection)return false;this.state.stories[id].reflection=String(text).slice(0,500);this.emit();return true;}
       completeFinale(value,pledge=''){if(!this.canUnlock||!D.CONFIG.finaleAvailable)return false;this.state.finalDone=true;this.state.valueChoice=String(value).slice(0,100);this.state.pledge=String(pledge).slice(0,500);this.emit();return true;}
       exportSave(){return JSON.stringify({format:'care-island-progress',exportedAt:this.now(),state:this.state},null,2);}
       importSave(text){try{const raw=JSON.parse(text),incoming=hydrate(raw.format==='care-island-progress'?raw.state:raw),current=this.state;for(const id of ids)if(current.stories[id].completed&&!incoming.stories[id].completed)incoming.stories[id]=clone(current.stories[id]);if(!incoming.exhibitVote&&!incoming.exhibitNote&&!incoming.exhibitPledge){
@@ -150,3 +159,4 @@
   }
   return {...createEngine(defaultData),createEngine};
 });
+

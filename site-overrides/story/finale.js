@@ -31,10 +31,10 @@ window.CareFinale = function({D,engine,h,row,icon,modal,cue,main,download,exhibi
     const step=f.step;
     let title='',body='',photo='',photoClass='',control=format('繼續');
     if(step===0){
-      title='夜晚的小創房間';photo='hub-room-v2';photoClass='night-door';
+      title='夜晚的小創房間';photo='hub-room-night';photoClass='night-door';
       body=`<p>你已經認識了小創的五段日常。</p><p>還有最後一個地方，想邀請你一起去看看。</p>`;control=format('推開第六扇門');
     }else if(step===1){
-      title='五段日常';photo='hub-room-v2';photoClass='night-door';
+      title='五段日常';photo='hub-room-night';photoClass='night-door';
       body=`<div class="memory-items">${D.chapters.map(c=>`<figure>${icon(c.asset)}<figcaption><strong>${h(c.object)}</strong><br>${h(recap(c))}</figcaption></figure>`).join('')}</div><p>他有自己喜歡的事物。</p><p>有朋友、有家人，也有想完成的夢想。</p><p>現在，讓我們再去看看他吧。</p>`;
     }else if(step===2){
       title='再次見到小創';photo='care-room';
@@ -87,17 +87,17 @@ window.CareFinale = function({D,engine,h,row,icon,modal,cue,main,download,exhibi
     }
     main.innerHTML=`<section class="final-scene ending-scene"><img class="final-bg" src="./assets/garden.webp" alt="">
       <article class="final-paper"><h1 tabindex="-1">把日常帶回生活</h1>
-      <div class="ending-actions"><a class="secondary" href="../">回到照護島</a>${row('我的日常收藏冊','journal-open','secondary')}${row('認識實體展覽','exhibit','secondary')}${ext(C.walkURL,'參與 Walk for Life 與植同行')}${row('我想提供一些幫助','help','secondary')}${row('重新探索小創的故事','hub','secondary')}${row('重新體驗終章','replay-finale','secondary')}</div></article></section>`;
+      <div class="ending-actions"><a class="secondary" href="../">回到照護島</a>${row('我的日常收藏冊','journal-open','secondary')}${row('認識實體展覽','exhibit','secondary')}${ext(C.walkURL,'參與 Walk for Life 與植同行')}${row('我想提供一些幫助','help','secondary')}${row('重新收藏日常','recollect','secondary')}${row('重新體驗終章','replay-finale','secondary')}</div></article></section>`;
   }
   function journal(){
     const state=engine.state;
     return `<div class="journal-v3">${D.chapters.map(c=>{
       const r=state.stories[c.id];
-      return `<details><summary>${icon(c.asset)}<span><strong>${c.note}</strong><small>${h(c.title)} · ${r.completed?'已收藏':'等你打開'}</small></span></summary>
-        ${r.completed?`<p>${h(c.keepsake)}</p><label for="note-${c.id}">你的反思</label><textarea id="note-${c.id}" maxlength="500" rows="3">${h(r.reflection)}</textarea>
+      return `<details><summary>${icon(c.asset)}<span><strong>${c.note}</strong><small>${h(c.title)} · ${r.completed?'已收藏':r.reflection?'保留上次的反思':'等你打開'}</small></span></summary>
+        ${(r.completed||r.reflection)?`<p>${h(c.keepsake)}</p><label for="note-${c.id}">你的反思</label><textarea id="note-${c.id}" maxlength="500" rows="3">${h(r.reflection)}</textarea>
           <div class="button-row"><button class="primary" data-note-save="${c.id}">保存</button><button class="secondary" data-note-delete="${c.id}">刪除反思</button></div>`:'<p>完成這一章後可在這裡寫下反思。</p>'}</details>`;
     }).join('')}
-    ${state.finalDone?`<details><summary>${icon('door-open')}<span><strong>我最珍惜的日常</strong><small>給自己的小小約定</small></span></summary>
+    ${(state.finalDone||state.valueChoice||state.pledge)?`<details><summary>${icon('door-open')}<span><strong>我最珍惜的日常</strong><small>給自己的小小約定</small></span></summary>
       <label for="journal-value">我最珍惜的日常</label><select id="journal-value"><option value="">留白</option>${D.chapters.map(c=>`<option value="${c.id}" ${c.id===state.valueChoice?'selected':''}>${c.theme}</option>`).join('')}</select>
       <label for="journal-pledge">給自己的小小約定</label><textarea id="journal-pledge" rows="3" maxlength="500">${h(state.pledge)}</textarea>
       <div class="button-row">${row('保存終章紀錄','save-final-note')}${row('刪除選擇與約定','delete-final-note','secondary')}</div></details>`:''}
@@ -201,3 +201,4 @@ window.CareFinale = function({D,engine,h,row,icon,modal,cue,main,download,exhibi
   }
   return {render,ending,showActions,resetMotto,journal,journalText,journalCard};
 };
+

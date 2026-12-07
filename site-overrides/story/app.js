@@ -51,7 +51,7 @@
   }
   function hub(){
     const count=engine.count,light=D.roomLights[count];
-    main.innerHTML=`<section class="hub"><div class="hub-heading"><div><p class="eyebrow">XIAO CHUANG'S ROOM</p><h1>小創的房間</h1><p>有些物品，記得我們曾經度過的日子。<br>你想先看看哪一段？</p></div><div class="progress-pill"><strong>${count} / 5</strong><small>已收藏的日常</small></div></div><div class="room-layout"><div class="room-stage" data-count="${count}" style="--room-tint:${light.tint};--room-opacity:${light.opacity}" aria-label="可點擊物品的小創房間"><img src="./assets/hub-room-v2.webp" alt="小創的房間：左側床鋪、右側書桌、後方窗戶與右邊房門"><span class="room-time">${h(light.name)}</span>${D.chapters.map(c=>`<button class="hotspot ${engine.state.stories[c.id].completed?'done':''} ${c.available?'':'soon'}" style="--x:${c.x}%;--y:${c.y}%" data-chapter="${c.id}" ${engine.state.stories[c.id].completed?'disabled':''} aria-label="${h(c.object)}：${h(c.title)}，${c.available?(engine.state.stories[c.id].completed?'已完成':'可以試玩'):'開發中'}"><span>${h(c.object)}</span></button>`).join('')}<button class="hotspot door-hotspot ${engine.canUnlock?'door-ready':''}" data-action="door" aria-label="${engine.canUnlock?'第六扇門已解鎖':'第六扇門，五條不同故事完成後解鎖'}"><span>${engine.canUnlock?'推開第六扇門':'第六扇門'}</span></button><button class="ambient-hotspot" style="--x:9%;--y:82%" data-action="bag">書包</button><button class="ambient-hotspot" style="--x:42%;--y:34%" data-action="window">窗外</button></div><details class="chapter-list" aria-label="房間物件替代操作清單"><summary>物件清單・以文字探索房間</summary><div class="chapter-list-content">${D.chapters.map(c=>`<button class="chapter-button ${engine.state.stories[c.id].completed?'done':''}" data-chapter="${c.id}" ${engine.state.stories[c.id].completed?'disabled':''}>${icon(c.asset)}<span><strong>${h(c.title)}</strong><small>${h(c.object)}・${h(c.theme)}</small></span><span class="badge">${c.available?(engine.state.stories[c.id].completed?'✓ 已完成':engine.state.drafts[c.id]?'可續玩':'可試玩'):'開發中'}</span></button>`).join('')}<button class="chapter-button" data-action="door">${icon(engine.canUnlock?'door-open':'door-locked')}<span><strong>第六扇門</strong><small>${engine.canUnlock?'已解鎖':'鎖定'}</small></span></button></div></details></div><p class="hub-note">${engine.canUnlock?'門縫透出一道光。':count?'選一件還沒有打勾的物品，繼續探索。':'五件物品，都藏著一段日常。'}</p></section>`;
+    main.innerHTML=`<section class="hub"><div class="hub-heading"><div><p class="eyebrow">XIAO CHUANG'S ROOM</p><h1 tabindex="-1">小創的房間</h1><p>有些物品，記得我們曾經度過的日子。<br>你想先看看哪一段？</p></div><div class="progress-pill"><strong>${count} / 5</strong><small>已收藏的日常</small></div></div><div class="room-layout"><div class="room-stage" data-count="${count}" style="--room-tint:${light.tint};--room-opacity:${light.opacity}" aria-label="可點擊物品的小創房間"><img src="./assets/${count===D.chapters.length?'hub-room-night':'hub-room-day'}.webp" alt="小創的房間：左側床鋪、右側書桌、後方窗戶與右邊房門"><span class="room-time">${h(light.name)}</span>${D.chapters.map(c=>`<button class="hotspot ${engine.state.stories[c.id].completed?'done':''} ${c.available?'':'soon'}" style="--x:${c.x}%;--y:${c.y}%;--object-x:${c.x}%;--object-y:${c.y}%" data-chapter="${c.id}" ${engine.state.stories[c.id].completed?'disabled':''} aria-label="${h(c.object)}：${h(c.title)}，${c.available?(engine.state.stories[c.id].completed?'已完成':'可以試玩'):'開發中'}"><span>${h(c.object)}</span></button>`).join('')}<button class="hotspot door-hotspot ${engine.canUnlock?'door-ready':''}" data-action="door" aria-label="${engine.canUnlock?'第六扇門已解鎖':'第六扇門，五條不同故事完成後解鎖'}"><span>${engine.canUnlock?'推開第六扇門':'第六扇門'}</span></button></div><details class="chapter-list" aria-label="房間物件替代操作清單"><summary>物件清單・以文字探索房間</summary><div class="chapter-list-content">${D.chapters.map(c=>`<button class="chapter-button ${engine.state.stories[c.id].completed?'done':''}" data-chapter="${c.id}" ${engine.state.stories[c.id].completed?'disabled':''}>${icon(c.asset)}<span><strong>${h(c.title)}</strong><small>${h(c.object)}・${h(c.theme)}</small></span><span class="badge">${c.available?(engine.state.stories[c.id].completed?'✓ 已完成':engine.state.drafts[c.id]?'可續玩':'可試玩'):'開發中'}</span></button>`).join('')}<button class="chapter-button" data-action="door">${icon(engine.canUnlock?'door-open':'door-locked')}<span><strong>第六扇門</strong><small>${engine.canUnlock?'已解鎖':'鎖定'}</small></span></button></div></details></div><p class="hub-note">${engine.canUnlock?'門縫透出一道光。':count?'選一件還沒有打勾的物品，繼續探索。':'五件物品，都藏著一段日常。'}</p></section>`;
   }
   function resolve(value,choices){return typeof value==='function'?value(choices):value;}
   function scene(){
@@ -180,7 +180,7 @@
     'download-save'(){const blob=new Blob([engine.exportSave()],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='care-island-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('進度備份已匯出，包含你寫下的反思。');},
     'import-save'(){modal('匯入進度備份','<p>支援第一階段、V2 與 V3 的 JSON 存檔。匯入會保留這裡已完成、而備份裡尚未完成的故事。</p><label for="save-file">選擇進度 JSON 檔案</label><input id="save-file" type="file" accept=".json,application/json"><label for="import-text">或貼上備份 JSON</label><textarea id="import-text" rows="6" placeholder="貼上進度備份文字"></textarea><div class="button-row">'+row('匯入貼上的備份','confirm-import')+'</div><p id="import-result" role="status"></p>',()=>{$('#save-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;if(file.size>200000){$('#import-result').textContent='檔案過大，請選擇進度備份。';return;}if(engine.importSave(await file.text())){closeModal();toast('已匯入並保留完成紀錄。');}else $('#import-result').textContent='無法識別這份備份，現有紀錄未變更。';});});},
     begin(){if(engine.state.prologueDone||engine.state.active)engine.resume();else engine.startPrologue();},hub(){engine.hub();},next(){engine.next();},'previous-line'(){engine.previousLine();},close:closeModal,
-    'start-story'(){closeModal();engine.startStory(selectedChapter);},'replay-story'(){if(dialog.open)closeModal();engine.startStory(selectedChapter,true);},'skip-reflection'(){engine.finish('');},
+    'start-story'(){closeModal();engine.startStory(selectedChapter);},'replay-story'(){if(dialog.open)closeModal();engine.startStory(selectedChapter,true);},'skip-reflection'(){engine.finish(engine.state.stories[engine.state.active]?.reflection||'');},
     'exit-room'(){closeModal();engine.state.prologueDone?engine.hub():engine.landing();toast('已保留目前閱讀位置。');},
     door(){
       if(engine.canUnlock){engine.startFinale();return;}
@@ -197,6 +197,13 @@
         wipe.addEventListener('animationend',()=>wipe.remove(),{once:true});main.append(wipe);
       }
     },
+    'recollect'(){
+      if(!engine.state.finalDone||engine.state.screen!=='ending')return;
+      modal('重新收藏日常？','<p>五件物品會重新開放，第六扇門會暫時鎖上。已寫下的反思、約定與展覽紀錄會保留。</p><div class="button-row">'+row('開始新一輪','confirm-recollect')+row('先保留目前進度','close','secondary')+'</div>');
+    },
+    'confirm-recollect'(){
+      if(engine.recollect()){closeModal();main.querySelector('h1')?.focus({preventScroll:true});toast('五件物品已重新開放。');}
+    },
     'replay-finale'(){finale.resetMotto();engine.startFinale(true);},
     'reveal-ending'(){finale.showActions();},
     'short-exhibit'(){exhibit.open(true);},
@@ -212,8 +219,6 @@
     'delete-final-note'(){engine.editFinal(null,'');$('#journal-value').value='';$('#journal-pledge').value='';toast('已清除選擇與約定。');},
     wind(){wind();},
     help(){modal('我想提供一些幫助',`<p>可以從你方便的方式開始。認識創世草屯院的志工、發票捐贈與物資服務，或把展覽資訊分享給想了解的人。</p><a class="primary" href="../">探索照護島的公益行動</a>`);},
-    bag(){modal('還沒收好的書包','<p>昨天的作業、今天的小考，還有放學以後的約定。書包裡，裝著一個高中生再平凡不過的日子。</p>');},
-    window(){modal('窗外的早晨',`<p>${engine.count?'陽光已經走到書桌上。房間裡多了一段被好好收藏的日常。':'樹葉輕輕晃著。今天，大概也和昨天差不多吧。'}</p><p class="fine">房間光線依已完成章數象徵變化，不代表故事的實際時序。</p>`);},
     'text-size'(){const sizes=[1,1.12,1.25];engine.settings({textSize:sizes[(sizes.indexOf(engine.state.settings.textSize)+1)%3]});settings();},
     'ask-clear'(){modal('清除這個故事館的紀錄？','<p>這會移除序章、故事選擇、個人反思與閱讀設定。原照護島的探索紀錄會保留。</p><div class="button-row">'+row('確定清除故事紀錄','confirm-clear','danger secondary')+row('先保留','close')+'</div>');},
     'confirm-clear'(){if(engine.clear()){closeModal();toast('植物人照顧故事館紀錄已清除。');}else toast(engine.warning);},
@@ -257,3 +262,4 @@
   // Read-only status is reflected in DOM for accessibility and browser QA; no user reflection is exported.
   document.addEventListener('error',event=>{if(event.target.tagName==='IMG'){event.target.alt='插畫暫時無法載入；請使用下方物件清單繼續。';event.target.classList.add('broken-image');}},true);
 })();
+
