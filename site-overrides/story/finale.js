@@ -115,7 +115,7 @@ window.CareFinale = function({D,engine,h,row,icon,modal,cue,main,download,exhibi
   function resetMotto(){endingActions=false;}
   function ending(){
     if(!endingActions){
-      main.innerHTML=`<section class="final-scene x-motto-stage"><article class="final-paper"><div class="x-motto"><p>走近植物人的日常，珍惜自己的生活</p><strong>Walk for Life｜與植同行</strong></div>${row('繼續','reveal-ending')}</article></section>`;return;
+      main.innerHTML=`<section class="final-scene x-motto-stage"><article class="final-paper"><div class="x-motto"><p>因為理解，所以珍惜。<br>因為珍惜，所以同行。</p><small>走近植物人的日常，珍惜自己的生活</small><strong>Walk for Life｜與植同行</strong></div>${row('繼續','reveal-ending')}</article></section>`;return;
     }
     main.innerHTML=`<section class="final-scene ending-scene"><img class="final-bg" src="./assets/garden.webp" alt="">
       <article class="final-paper"><h1 tabindex="-1">把日常帶回生活</h1>
