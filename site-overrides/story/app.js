@@ -64,7 +64,12 @@
     const n=engine.scene,r=engine.record;if(!n){engine.hub();return;}const bg=resolve(n.bg,r.choices),lines=engine.lines,line=lines[r.line],end=engine.atEnd;
     if(n.black){
       const previous=main.querySelector('.scene-bg')?.getAttribute('src');
-      main.innerHTML=`<section class="black-scene" data-scene="${r.sceneId}"><div><p>${h(n.black)}</p>${row('換一個視角','change-view','black-button')}</div></section>`;
+      const shift='但那一場意外之後...';
+      const [before,after]=n.black.split('\n\n');
+      const text=r.sceneId==='S01-04'
+        ? [shift,n.black.replace(/^後來，/,'')]
+        : [before,shift,after?.replace(/^(?:只是)?後來，/,'')];
+      main.innerHTML=`<section class="black-scene" data-scene="${r.sceneId}"><div><p>${h(text.filter(Boolean).join('\n\n'))}</p>${row('換一個視角','change-view','black-button')}</div></section>`;
       if(previous&&!engine.state.settings.reducedMotion){
         const fade=document.createElement('img');fade.src=previous;fade.alt='';fade.setAttribute('aria-hidden','true');fade.className='previous-scene-fade';
         fade.addEventListener('animationend',()=>fade.remove(),{once:true});main.querySelector('.black-scene').append(fade);
@@ -193,6 +198,7 @@
       modal('第六扇門',`${icon('door-locked')}<p>你已收藏 ${engine.count} / 5 段日常。五件物品的故事都收好後，門縫會亮起一道光。</p>${row('回房間','close','secondary')}`);
     },
     'change-view'(){engine.next();$('#line-text')?.focus({preventScroll:true});},
+    'final-bedside'(){engine.returnToBedside();},
     'final-next'(){
       if(engine.state.finale?.step===8)engine.saveExhibit(engine.state.finale.value,$('#full-note').value,engine.state.finale.pledge);
       const showDoor=engine.state.finale?.step===0,complete=engine.state.finale?.step===12;
@@ -270,5 +276,6 @@
   // Read-only status is reflected in DOM for accessibility and browser QA; no user reflection is exported.
   document.addEventListener('error',event=>{if(event.target.tagName==='IMG'){event.target.alt='插畫暫時無法載入；請使用下方物件清單繼續。';event.target.classList.add('broken-image');}},true);
 })();
+
 
 

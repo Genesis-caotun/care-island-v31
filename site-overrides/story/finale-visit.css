@@ -1,0 +1,16 @@
+.final-visit-photo { margin: 0 0 16px; }
+.final-visit-photo img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.final-visit-photo figcaption { margin-top: 4px; color: #4d6657; font-size: .82em; }
+.final-visit-details { display: grid; gap: 6px; margin: 16px 0; }
+.final-visit-details dt { font-weight: 700; }
+.final-visit-details dd { margin: 0 0 8px; }
+.final-scene[data-final-step="6"] .final-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.final-scene[data-final-step="6"] .final-actions button {
+  min-height: 48px;
+  padding: 8px;
+  line-height: 1.35;
+}

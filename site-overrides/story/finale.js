@@ -18,6 +18,35 @@ window.CareFinale = function({D,engine,h,row,icon,modal,cue,main,download,exhibi
   ];
   const format=label=>`<button class="primary" data-action="final-next">${label}</button>`;
   const ext=(url,label)=>`<a class="secondary" href="${h(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+  const visits={
+    life:{
+      title:'小創現在的生活',
+      intro:'小創住在安養院，由照護團隊和家人一起照顧他的日常。創世也會走進仍在家照顧的家庭。',
+      sections:[
+        ['植物人安養','護理、照顧與社工團隊依個別需要安排日常起居、營養、復健與家庭支持。'],
+        ['免費到宅服務','團隊到家中評估需要，提供原床泡澡、傷口照護、照護諮詢，也協助家屬連結適合的社福資源。']
+      ],
+      more:ext('https://www.genesis.org.tw/contents/text?id=18','查看創世官方服務介紹')
+    },
+    sit:{
+      title:'植物人的一天',
+      intro:'你在床旁坐下。從白天到夜裡，有人接手照顧，也有留給小創休息、和家人相處的時間。',
+      sections:[
+        ['白天的照護','團隊協助清潔、更衣、營養支持和翻身擺位，並依小創的狀況安排活動和休息。'],
+        ['陪伴與夜間照護','家人可以坐在床邊，說說今天發生的事。入夜後，照護團隊仍會依需要照看。']
+      ],
+      note:'照護內容和作息會依每位院民的需要調整。'
+    },
+    room:{
+      title:'看看創世草屯安養院',
+      intro:'這是創世基金會第一間自行興建的安養院。跟著照片看看草屯院，以及長期照護需要哪些空間、設備和人力。',
+      image:'<figure class="final-visit-photo"><img src="./assets/caotun-care-home.webp" width="1440" height="810" alt="創世基金會草屯安養院外觀及院區草地空拍照"><figcaption>創世草屯安養院實景</figcaption></figure>',
+      sections:[
+        ['空間與設備','安養空間需要留出床旁照護與移位動線。電動照護床、氣墊床和輪椅等設備，依院民需求評估使用。'],
+        ['專業團隊與家庭支持','護理與照顧服務人員協助日常照護，社工陪伴家屬、協助連結資源。團隊也會視需求與復健及營養等專業合作。']
+      ]
+    }
+  };
   function recap(c){
     const record=engine.state.stories[c.id],v=record.interactionState?.values||{},p=record.choices||{};
     const recapList=[D.ACTIVITY[p.activity],D.foods[v.meal?.favorite],D.replies[p.reply],D.dinners[p.dinner],v.dreams?.map(x=>D.dreams[x]).join('、')];
@@ -39,17 +68,20 @@ window.CareFinale = function({D,engine,h,row,icon,modal,cue,main,download,exhibi
     }else if(step===2){
       title='再次見到小創';photo='care-room';
       body=['你好，是來看小創的嗎？','你可以在這裡陪他坐一會兒。','小創現在的生活，需要許多人的協助。','但他仍然是你剛剛認識的那個小創。','他的名字、曾經的故事，以及他和身旁人的關係，都沒有因此消失。'].map(x=>roleText('護理師',x)).join('');
-      control=`<div class="choice-grid">${Object.entries({sit:'我想先陪他一下',life:'我想知道他現在的生活',room:'我想看看這裡的環境'}).map(([k,l])=>`<button class="choice" data-final-visit="${k}">${l}</button>`).join('')}</div>`;
+      control=`<div class="choice-grid">${Object.entries({sit:'我想陪他一下',life:'我想知道他現在的生活',room:'我想看看這裡的環境'}).map(([k,l])=>`<button class="choice" data-final-visit="${k}">${l}</button>`).join('')}</div>`;
     }else if(step===3){
-      title='在這裡停一會兒';photo='care-room';
-      body=roleText('護理師',({sit:'椅子就在這裡，你可以慢慢坐。',life:'每天有照護團隊和家人一起安排日常，也會留時間給他休息。',room:'窗邊有光，走道留了通行的空間。你可以先從這裡看看。'})[f.visit]||'你可以慢慢看看。');
+      const visit=visits[f.visit]||visits.sit;
+      title=visit.title;photo='care-room';
+      body=`${visit.image||''}<p>${h(visit.intro)}</p><dl class="final-visit-details">${visit.sections.map(([label,text])=>`<dt>${h(label)}</dt><dd>${h(text)}</dd>`).join('')}</dl>${visit.note?`<p class="fine">${h(visit.note)}</p>`:''}${visit.more||''}`;
+      control=row('回到小創旁邊','final-bedside','secondary')+format('繼續故事');
     }else if(step===4){
       title='小創的第一視角影片';body=exhibit.video('final-video');control=format('略過影片，繼續');
     }else if(step===5){
       title=C.exhibitionTitle;photo='garden';
       body=`<p>小創是一個故事中的人物。</p><p>但故事裡的照護、陪伴，以及一個家庭所面對的生活變化，都可能真實發生在我們身旁。</p><p>接下來，邀請你走進真實的照護世界。</p><p><strong>植物人照顧故事展</strong></p>${C.exhibitPhoto?`<img class="exhibit-photo reveal-photo" src="${h(C.exhibitPhoto)}" alt="${h(C.exhibitPhotoAlt)}">`:'<p class="fine">正式展場實景待提供。</p>'}`;control=format('進入展區導覽');
     }else if(step===6){
-      title='走進展覽';body=`<div class="x-finale-exhibit">${exhibit.heading()}${row('進入場景式數位展覽','exhibit')}</div>`;control=format('繼續故事');
+      title='走進展覽';body=`<div class="x-finale-exhibit">${exhibit.heading()}</div>`;
+      control=row('短版數位展覽','short-exhibit','secondary')+format('繼續故事');
     }else if(step===7){
       title='你最捨不得失去什麼？';
       body=`<div class="module-grid value-grid">${CareExhibitData.themes.map(([id,title,tint])=>`<button class="choice x-final-vote" style="--tint:${tint}" data-final-value="${id}"><strong>${h(title)}</strong></button>`).join('')}</div>`;
@@ -65,7 +97,7 @@ window.CareFinale = function({D,engine,h,row,icon,modal,cue,main,download,exhibi
       body='<p>窗外的陽光，和昨天一樣。</p><p>街上有人準備上班，有人背著書包去上學。</p><p>只是這一次，故事的主人翁不再是小創。</p>';
     }else if(step===10){
       title='而是你。';photo='hub-room-v2';photoClass='x-you';
-      body='<p>這一次，不必在遊戲裡完成它。</p><p>回到你的生活，好好完成這個選擇吧。</p>';
+      body='<p>今後，讓我們做好每一個選擇。</p>';
     }else if(step===11){
       title='那一天以後';photo='garden';
       body=closing.slice(0,4).map(x=>`<p>${x}</p>`).join('');
@@ -83,7 +115,7 @@ window.CareFinale = function({D,engine,h,row,icon,modal,cue,main,download,exhibi
   function resetMotto(){endingActions=false;}
   function ending(){
     if(!endingActions){
-      main.innerHTML=`<section class="final-scene x-motto-stage"><article class="final-paper">${exhibit.motto()}${row('繼續','reveal-ending')}</article></section>`;return;
+      main.innerHTML=`<section class="final-scene x-motto-stage"><article class="final-paper"><div class="x-motto"><p>走近植物人的日常，珍惜自己的生活</p><strong>Walk for Life｜與植同行</strong></div>${row('繼續','reveal-ending')}</article></section>`;return;
     }
     main.innerHTML=`<section class="final-scene ending-scene"><img class="final-bg" src="./assets/garden.webp" alt="">
       <article class="final-paper"><h1 tabindex="-1">把日常帶回生活</h1>
@@ -201,4 +233,5 @@ window.CareFinale = function({D,engine,h,row,icon,modal,cue,main,download,exhibi
   }
   return {render,ending,showActions,resetMotto,journal,journalText,journalCard};
 };
+
 

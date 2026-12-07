@@ -106,6 +106,14 @@
         }else f.step++;
         this.emit();return true;
       }
+      returnToBedside(){
+        const {screen,finale}=this.state;
+        if(screen!=='finale'||finale?.step!==3)return false;
+        finale.step=2;
+        finale.visit=null;
+        this.emit();
+        return true;
+      }
       saveExhibit(value,note='',pledge=''){
         if(value&&!ids.includes(value))return false;
         this.state.exhibitVote=value||null;
@@ -159,4 +167,5 @@
   }
   return {...createEngine(defaultData),createEngine};
 });
+
 
