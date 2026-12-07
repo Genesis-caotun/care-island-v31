@@ -16,7 +16,14 @@
     ['一件想完成的事','別忘了那些自己想完成的事。']
   ];
   const roomLights=base.roomLights.map((light,i)=>({...light,name:['清晨・故事剛要開始','晨光・多了一段日常','上午・光落在書桌','午後・房間漸漸明亮','黃昏・留一點暖光','夜晚・門縫透出光'][i]}));
-  const chapters = base.chapters.map((chapter,i)=>({...chapter,available:true,note:notes[i][0],keepsake:notes[i][1]}));
+  const endings={
+    S01:{title:'把想走的路，留給今天。',text:'爸爸把那雙球鞋並好。下次走在一條熟悉的路上，不妨慢一點，看看平常匆匆走過的地方。'},
+    S02:{title:'好好吃一頓飯。',text:'媽媽還記得小創愛吃什麼。如今吃飯的方式變了，照護團隊依然用心照顧他每一餐的營養與舒適。'},
+    S03:{title:'下次再見。',text:'阿哲在床旁拉了把椅子。聊幾句近況，或安靜地坐一會兒，都可以是陪伴。'},
+    S04:{title:'也為照顧的人留一點時間。',text:'媽媽記得一起吃飯的日子。現在，她還想留點時間去看小創。有人一起分擔，她也能好好休息。'},
+    S05:{title:'把世界帶來分享。',text:'同學翻開小創的旅行筆記，也聊起自己後來看見的世界。下次見面，還可以帶來一件想分享的小事。'}
+  };
+  const chapters = base.chapters.map((chapter,i)=>({...chapter,available:true,note:notes[i][0],keepsake:notes[i][1],ending:endings[chapter.id]}));
   const line = (speaker,text)=>({speaker,text});
   const narration = text=>line('旁白',text);
   const choices = (key, options, next)=>Object.entries(options).map(([id,label])=>({id,label,set:[key,id],next}));

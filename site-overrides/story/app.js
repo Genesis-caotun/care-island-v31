@@ -116,7 +116,7 @@
   }
   function completed(){
     const id=engine.state.lastCompleted||'S01',r=engine.state.stories[id],c=chapter(id);
-    main.innerHTML=`<section class="complete"><div class="complete-art" role="img" aria-label="原創暫用插畫：明亮的庭院與步道"></div><div class="complete-copy"><p class="eyebrow">A LITTLE EVERYDAY, KEPT</p><div class="complete-token">${icon(c.asset,'已收藏的故事物件')}</div><h1>一段日常，<br>收進房間。</h1><p>${h(c.title)}・${h(D.ACTIVITY[r.choices.activity]||c.theme)}<br>${h(c.keepsake)}</p>${r.reflection?'<blockquote class="saved-reflection" id="saved-reflection"></blockquote>':''}<div class="button-row">${row('回小創的房間','hub')}</div></div></section>`;
+    main.innerHTML=`<section class="complete"><div class="complete-art" role="img" aria-label="原創暫用插畫：明亮的庭院與步道"></div><div class="complete-copy"><p class="eyebrow">${h(c.title)}・${h(D.ACTIVITY[r.choices.activity]||c.theme)}</p><div class="complete-token">${icon(c.asset,'已收藏的故事物件')}</div><h1>${h(c.ending.title)}</h1><p>${h(c.ending.text)}</p>${r.reflection?'<blockquote class="saved-reflection" id="saved-reflection"></blockquote>':''}<div class="button-row">${row('回小創的房間','hub')}</div></div></section>`;
     if(r.reflection)$('#saved-reflection').textContent=r.reflection;
   }
   function render(){
