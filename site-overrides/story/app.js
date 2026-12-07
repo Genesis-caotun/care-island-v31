@@ -116,7 +116,7 @@
   }
   function completed(){
     const id=engine.state.lastCompleted||'S01',r=engine.state.stories[id],c=chapter(id);
-    main.innerHTML=`<section class="complete"><div class="complete-art" role="img" aria-label="原創暫用插畫：明亮的庭院與步道"></div><div class="complete-copy"><p class="eyebrow">A LITTLE EVERYDAY, KEPT</p><div class="complete-token">${icon(c.asset,'已收藏的故事物件')}</div><h1>一段日常，<br>收進房間。</h1><p>${h(c.title)}・${h(D.ACTIVITY[r.choices.activity]||c.theme)}<br>${h(c.keepsake)}</p>${r.reflection?'<blockquote class="saved-reflection" id="saved-reflection"></blockquote>':'<p class="fine">你選擇把這個問題，帶回自己的生活。</p>'}<p class="fine">${h(C.motto)}</p><div class="button-row">${row('回小創的房間','hub')}</div></div></section>`;
+    main.innerHTML=`<section class="complete"><div class="complete-art" role="img" aria-label="原創暫用插畫：明亮的庭院與步道"></div><div class="complete-copy"><p class="eyebrow">A LITTLE EVERYDAY, KEPT</p><div class="complete-token">${icon(c.asset,'已收藏的故事物件')}</div><h1>一段日常，<br>收進房間。</h1><p>${h(c.title)}・${h(D.ACTIVITY[r.choices.activity]||c.theme)}<br>${h(c.keepsake)}</p>${r.reflection?'<blockquote class="saved-reflection" id="saved-reflection"></blockquote>':''}<div class="button-row">${row('回小創的房間','hub')}</div></div></section>`;
     if(r.reflection)$('#saved-reflection').textContent=r.reflection;
   }
   function render(){
@@ -276,6 +276,7 @@
   // Read-only status is reflected in DOM for accessibility and browser QA; no user reflection is exported.
   document.addEventListener('error',event=>{if(event.target.tagName==='IMG'){event.target.alt='插畫暫時無法載入；請使用下方物件清單繼續。';event.target.classList.add('broken-image');}},true);
 })();
+
 
 
 
