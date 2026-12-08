@@ -1,0 +1,24 @@
+
+:root { font-family: system-ui, "Noto Sans TC", sans-serif; color: #263f31; background: #f0f0e6; }
+body { margin: 0; }
+main { max-width: 660px; margin: auto; padding: clamp(14px,5vw,48px); }
+.ending,.sign { padding: clamp(22px,6vw,52px); border:1px solid #b7c5b1; border-radius:14px; background:#fffdf5; border-top:10px solid var(--theme); }
+h1,h2 { line-height:1.35; }
+h1 { font-size:clamp(30px,7vw,46px); margin:16px 0; }
+p { line-height:1.85; font-size:17px; }
+.exhibition { font-size:14px; margin-top:0; }
+.tag { display:inline-block; padding:0 .6em; background:var(--theme); border-radius:4px; margin:0; }
+.take-home { background:#ecf2e7; padding:14px 18px; border-radius:8px; margin:24px 0; }
+.take-home h2 { font-size:18px; margin:0; }
+.take-home p { margin:.5em 0 0; }
+.continue { display:inline-flex; min-height:44px; box-sizing:border-box; align-items:center; justify-content:center; padding:8px 14px; background:#315940; color:#fff; border:0; border-radius:5px; font:inherit; }
+.sign { text-align:center; margin:20px 0; }
+.sign h2 { font-size:34px; margin:.3em 0; }
+.sign svg { display:block; margin:auto; }
+@media print {
+  body { background:#fff; }
+  main { max-width:none; padding:0; }
+  .print-header { display:none; }
+  .sign { break-inside:avoid; break-after:page; margin:0 auto; max-width:140mm; print-color-adjust:exact; }
+  .sign:last-child { break-after:auto; }
+}

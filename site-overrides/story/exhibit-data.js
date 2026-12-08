@@ -8,7 +8,7 @@
     media:'./exhibit-media/',
     video:{id:'Uti3luNScyY',watch:'https://youtu.be/Uti3luNScyY',embed:'https://www.youtube-nocookie.com/embed/Uti3luNScyY',captions:null},
     exhibition:{start:'2026-12-01',end:'2026-12-28',hours:'10:00–16:00',venue:'國立中興大學在地關懷與創生基地',address:'南投市光明一路35號',mode:'auto'},
-    campaign:{name:'Walk for Life｜與植同行',url:'https://genesis-caotun.github.io/walk-for-life/'},
+    campaign:{name:'Walk for Life｜與植同行',url:'https://genesis-caotun.github.io/walk-for-life/',donateURL:'https://www.genesis.org.tw/contents/project_ct?branch=111&p_id=6718'},
     shortClosing:[
       '今天，透過'+theme+'，我們走近了植物人與照顧者的日常。',
       '也許，生活中那些習以為常的事情，都值得我們再多珍惜一些。',

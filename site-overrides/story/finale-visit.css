@@ -29,3 +29,5 @@
 .finale-invitation h2 { margin: 0; font: 700 clamp(22px,4vw,32px)/1.4 var(--serif); }
 .finale-invitation .finale-visit-details { font-size: .9em; }
 .finale-invitation .primary { min-height: 44px; }
+
+.onsite-choice { display: inline-block; background: var(--onsite-color); color: #253e30; padding: 0 .4em; border-radius: 4px; }

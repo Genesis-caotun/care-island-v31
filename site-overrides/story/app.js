@@ -217,7 +217,7 @@
     },
     'recollect'(){
       if(!engine.state.finalDone||engine.state.screen!=='ending')return;
-      modal('重新收藏日常？','<p>五件物品會重新開放，第六扇門會暫時鎖上。已寫下的反思、約定與展覽紀錄會保留。</p><div class="button-row">'+row('開始新一輪','confirm-recollect')+row('先保留目前進度','close','secondary')+'</div>');
+      modal('重新開始故事？','<p>五件物品會重新開放，第六扇門會暫時鎖上。已寫下的反思、約定與展覽紀錄會保留。</p><div class="button-row">'+row('開始新一輪','confirm-recollect')+row('先保留目前進度','close','secondary')+'</div>');
     },
     'confirm-recollect'(){
       if(engine.recollect()){closeModal();main.querySelector('h1')?.focus({preventScroll:true});toast('五件物品已重新開放。');}
