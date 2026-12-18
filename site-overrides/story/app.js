@@ -148,7 +148,7 @@
   }
   function equipment(id){
     const e=D.equipment.find(x=>x.id===id);if(!e||!engine.explore(id))return;
-    modal(e.name,`${icon(e.id,e.name).replace('<img','<img class="modal-object"')}<p>${h(D.destinations.find(d=>d.id===engine.record.interactionState.purpose)?.support[e.id]||e.description)}</p><p class="fine">這是尚待院內專業審核的情境文字。實際設備與安排需依個別評估；此處不提供操作步驟。</p><div class="button-row">${row('我看過了，繼續探索','close')}</div>`,null,'支持物件・已探索');opener=$(`[data-equipment="${id}"]`);
+    modal(e.name,`${icon(e.id,e.name).replace('<img','<img class="modal-object"')}<p>${h(D.destinations.find(d=>d.id===engine.record.interactionState.purpose)?.support[e.id]||'')}</p><p>${h(e.description)}</p><p class="fine">照護概念待院內專業核定，實際安排依個別評估。</p><div class="button-row">${row('我看過了，繼續探索','close')}</div>`,null,'支持物件・已探索');opener=$(`[data-equipment="${id}"]`);
   }
   function journal(){
     modal('我的日常收藏冊',finale.journal());
