@@ -130,22 +130,22 @@
     path:{
       title:'擔任義工',image:'share/group',
       text:'從自己能穩定投入的時間和專長開始。想協助院方活動或其他服務，可以先聯絡草屯院，由院方依當期需要安排合適的工作與時段。',
-      places:[['volunteer','認識志工集合所']]
+      resources:[['https://www.genesis.org.tw/contents/text?id=16','認識創世義工服務']]
     },
     join:{
       title:'社區融合',image:'dream/family',
       text:'學校、社團或社區可以和草屯院討論生命教育、參訪或交流活動。從認識植物人的照顧日常開始，一起想想如何在社區活動中為不同照護需求的人保留參與的空間。',
-      places:[['education','認識生命教育館']]
+      resources:[['https://www.genesis.org.tw/contents/text?id=107','認識創世的教育行動']]
     },
     share:{
       title:'捐贈發票物資',image:'support/plan',
       text:'結帳時可用愛心碼 919 捐電子發票，也可以捐紙本發票或申請設置發票筒。若想捐尿布、清潔用品等物資，請先跟草屯院確認目前需要的品項、規格和保存期限。',
-      places:[['invoice','前往發票小舖'],['supply','前往物資補給所']]
+      resources:[['https://www.genesis.org.tw/contents/text?id=14','了解發票捐贈'],['https://www.genesis.org.tw/contents/lovenews_ct?id=282','查看草屯院物資募集資訊']]
     },
     dignity:{
       title:'企業共好',image:'share/future',
       text:'企業與店家可和草屯院洽談物資支持、公益響應、員工義工或認養發票筒。可以先整理想投入的資源、期間及聯絡窗口，再一起討論可行的合作方式。',
-      places:[['corporate','前往企業共好園']]
+      resources:[['https://www.genesis.org.tw/contents/text?id=114','認識創世的合作夥伴']]
     }
   };
   moduleScene('S05','06','care','把世界帶來分享','同學把帶來的東西放在桌上。你想先分享哪一件？','06b','share',peer);

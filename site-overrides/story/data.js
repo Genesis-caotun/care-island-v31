@@ -1,6 +1,6 @@
 'use strict';
 (function(root){
-  const CONFIG={version:3,moduleKey:'care-island-story-v2',title:'那一天以後',platform:'照護島 Care Island 2.0',museum:'植物人照顧故事館',exhibitionTitle:'一張床旁的距離',exhibitionNameStatus:'已定案',videoURL:null,captionURL:null,knowledgeVersion:'S01-S02-review-2026-12-18',knowledgeApproved:false,stage:'V2 獨立審查試玩',finaleAvailable:false,islandURL:'../',serviceURL:'../#care',lineURL:'https://lin.ee/7tYGEBbI',phone:'tel:0492551119',motto:'因為理解，所以珍惜。因為珍惜，所以同行。'};
+  const CONFIG={version:3,moduleKey:'care-island-story-v2',title:'那一天以後',platform:'植物人照顧故事館',museum:'植物人照顧故事館',exhibitionTitle:'一張床旁的距離',exhibitionNameStatus:'已定案',videoURL:null,captionURL:null,knowledgeVersion:'S01-S02-review-2026-12-18',knowledgeApproved:false,stage:'V2 獨立審查試玩',finaleAvailable:false,serviceURL:'https://www.genesis.org.tw/contents/text?id=18',lineURL:'https://lin.ee/7tYGEBbI',phone:'tel:0492551119',motto:'因為理解，所以珍惜。因為珍惜，所以同行。'};
   const chapters=[
     {id:'S01',title:'放學後的約定',theme:'自由行動',object:'球鞋',asset:'shoes',available:true,x:33.5,y:86.5,description:'那雙總是沾滿灰塵的鞋，記得放學以後的路。'},
     {id:'S02',title:'今天吃什麼？',theme:'品嘗美食',object:'便當盒',asset:'lunch',available:false,x:58.2,y:45.7,description:'一起吃飯的日子，也藏著平凡的幸福。'},
