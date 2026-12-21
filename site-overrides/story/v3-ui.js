@@ -53,8 +53,8 @@ window.CareV3UI = function({D,engine,h,row,icon,modal,cue,main,download}){
   function access(){
     const seen=engine.moduleValue();
     const options=Object.entries(D.access);
-    return `<div class="module-grid">${options.map(([id,option])=>button(label(option.title,id,option.image),'access',id,seen.includes(id))).join('')}</div>
-      <p role="status">已認識 ${seen.length} / ${options.length}</p>${next()}`;
+    return `<div class="module-grid">${options.map(([id,option])=>button(label((seen.includes(id)?'✓ ':'')+option.title,id,option.image),'access',id,seen.includes(id))).join('')}</div>
+      <p role="status">已認識 ${seen.length} / ${options.length}　${engine.canAdvance?'可以繼續故事了':'請點開全部四項，再繼續故事。'}</p>${next()}`;
   }
   const renderers={meal,mealCare,visit,clock,dreams,share,access};
   function renderModule(kind){return `<div class="v3-module" data-module="${kind}">${renderers[kind]()}</div>`;}
@@ -78,7 +78,7 @@ window.CareV3UI = function({D,engine,h,row,icon,modal,cue,main,download}){
     if(kind==='access'){
       const {title,text,resources}=D.access[value];
       const links=resources.map(([url,name])=>`<a class="secondary" href="${h(url)}" target="_blank" rel="noopener noreferrer">${h(name)}</a>`).join('');
-      modal(title,`<p>${h(text)}</p><div class="button-row">${links}${row('繼續故事','continue-participation')}</div>`);
+      modal(title,`<p>${h(text)}</p><div class="button-row">${links}${engine.canAdvance?row('繼續故事','continue-participation'):row('回去看其他項目（還有'+(Object.keys(D.access).length-engine.moduleValue().length)+'項）','close')}</div>`);
     }
     if(kind==='visit')document.querySelector('#visit-line')?.focus({preventScroll:true});
   }
