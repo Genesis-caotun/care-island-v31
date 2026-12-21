@@ -15,7 +15,7 @@ window.CareV3UI = function({D,engine,h,row,icon,modal,cue,main,download}){
   }
   function mealCare(){
     const explored=engine.moduleValue(), ids=Object.keys(D.care), target=ids[explored.length];
-    return `<p class="module-hint">院內專業審核中・情境配對，資料不含醫療操作</p>
+    return `<p class="module-hint">情境配對・照護內容待院內專業核定</p>
       <p role="status">${target?h(D.care[target][1]):'四種支持都看過了。'} <strong>${explored.length} / 4</strong></p>
       <div class="module-grid">${ids.map(id=>button(label(D.care[id][0],id,'support/'+id),'match',id,explored.includes(id))).join('')}</div>${next()}`;
   }
@@ -76,8 +76,8 @@ window.CareV3UI = function({D,engine,h,row,icon,modal,cue,main,download}){
     }
     if(!engine.updateModule(key,value))return;
     if(kind==='access'){
-      const {title,text,places}=D.access[value];
-      const links=places.map(([id,name])=>`<a class="secondary" href="../#${h(id)}" target="_blank" rel="noopener noreferrer">${h(name)}</a>`).join('');
+      const {title,text,resources}=D.access[value];
+      const links=resources.map(([url,name])=>`<a class="secondary" href="${h(url)}" target="_blank" rel="noopener noreferrer">${h(name)}</a>`).join('');
       modal(title,`<p>${h(text)}</p><div class="button-row">${links}${row('繼續故事','continue-participation')}</div>`);
     }
     if(kind==='visit')document.querySelector('#visit-line')?.focus({preventScroll:true});

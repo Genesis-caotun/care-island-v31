@@ -1,6 +1,6 @@
 'use strict';
 (function(root){
-  const CONFIG={version:3,moduleKey:'care-island-story-v2',title:'那一天以後',platform:'照護島 Care Island 2.0',museum:'植物人照顧故事館',exhibitionTitle:'一張床旁的距離',exhibitionNameStatus:'已定案',videoURL:null,captionURL:null,knowledgeVersion:'S01-draft-2026-12-03',knowledgeApproved:false,stage:'V2 獨立審查試玩',finaleAvailable:false,islandURL:'../',serviceURL:'https://www.genesis.org.tw/contents/text?id=18',lineURL:'https://lin.ee/7tYGEBbI',phone:'tel:0492551119',motto:'因為理解，所以珍惜。因為珍惜，所以同行。'};
+  const CONFIG={version:3,moduleKey:'care-island-story-v2',title:'那一天以後',platform:'植物人照顧故事館',museum:'植物人照顧故事館',exhibitionTitle:'一張床旁的距離',exhibitionNameStatus:'已定案',videoURL:null,captionURL:null,knowledgeVersion:'S01-S02-review-2026-12-18',knowledgeApproved:false,stage:'V2 獨立審查試玩',finaleAvailable:false,serviceURL:'https://www.genesis.org.tw/contents/text?id=18',lineURL:'https://lin.ee/7tYGEBbI',phone:'tel:0492551119',motto:'因為理解，所以珍惜。因為珍惜，所以同行。'};
   const chapters=[
     {id:'S01',title:'放學後的約定',theme:'自由行動',object:'球鞋',asset:'shoes',available:true,x:33.5,y:86.5,description:'那雙總是沾滿灰塵的鞋，記得放學以後的路。'},
     {id:'S02',title:'今天吃什麼？',theme:'品嘗美食',object:'便當盒',asset:'lunch',available:false,x:58.2,y:45.7,description:'一起吃飯的日子，也藏著平凡的幸福。'},
@@ -9,10 +9,10 @@
     {id:'S05',title:'畢業以後',theme:'探索世界',object:'旅行筆記',asset:'notebook',available:false,x:77.7,y:29.1,description:'筆記裡的遠方，還有好多以後想做的事。'}
   ];
   const equipment=[
-    {id:'wheelchair',name:'高背輪椅',description:'依個人需求提供坐姿與頭頸支持。',x:82,y:66},
-    {id:'cushion',name:'擺位輔具',description:'依個別狀況協助舒適姿勢。',x:74,y:29},
-    {id:'bed',name:'電動病床',description:'調整床面與姿勢以支持照護。',x:34,y:67},
-    {id:'ramp',name:'無障礙通道',description:'平整路面、坡道、通行空間減少環境阻礙。',x:52,y:86}
+    {id:'wheelchair',name:'高背輪椅',description:'小創坐著時，背部也需要支撐。高背輪椅的椅背能承托軀幹，搭配合適的頭靠，還能支撐頭頸。照護團隊會依他的坐姿和身體狀況，評估哪一種輪椅適合他。',x:82,y:66},
+    {id:'cushion',name:'擺位輔具',description:'躺久了，身體有些地方會一直受壓。擺位枕或軟墊能托住背部、手腳等需要支撐的地方，幫忙分散壓力。照護團隊也會留意小創的皮膚狀況與舒適度。',x:74,y:29},
+    {id:'bed',name:'電動病床',description:'爸爸來探望時，小創有時躺著休息，有時靠坐在床上。電動病床能調整背部和腿部床板的角度，讓照護團隊依小創當天的狀況，安排合適的休息姿勢。',x:34,y:67},
+    {id:'ramp',name:'無障礙通道',description:'離開床邊後，輪椅要過門、轉彎，到了還得有地方停。平整的地面、足夠的通行和迴轉空間，以及高低差處的坡道，讓兩個人能一起走完這段路。',x:52,y:86}
   ];
   const ACTIVITY={ball:'打球',drink:'買飲料',walk:'走路回家'};
   const line=(speaker,text)=>({speaker,text});

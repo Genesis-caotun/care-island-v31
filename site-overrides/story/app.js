@@ -148,21 +148,21 @@
   }
   function equipment(id){
     const e=D.equipment.find(x=>x.id===id);if(!e||!engine.explore(id))return;
-    modal(e.name,`${icon(e.id,e.name).replace('<img','<img class="modal-object"')}<p>${h(D.destinations.find(d=>d.id===engine.record.interactionState.purpose)?.support[e.id]||e.description)}</p><p class="fine">這是尚待院內專業審核的情境文字。實際設備與安排需依個別評估；此處不提供操作步驟。</p><div class="button-row">${row('我看過了，繼續探索','close')}</div>`,null,'支持物件・已探索');opener=$(`[data-equipment="${id}"]`);
+    modal(e.name,`${icon(e.id,e.name).replace('<img','<img class="modal-object"')}<p>${h(D.destinations.find(d=>d.id===engine.record.interactionState.purpose)?.support[e.id]||'')}</p><p>${h(e.description)}</p><p class="fine">照護概念待院內專業核定，實際安排依個別評估。</p><div class="button-row">${row('我看過了，繼續探索','close')}</div>`,null,'支持物件・已探索');opener=$(`[data-equipment="${id}"]`);
   }
   function journal(){
     modal('我的日常收藏冊',finale.journal());
   }
   function settings(){
-    const s=engine.state.settings;modal('照自己的步調閱讀',`<div class="setting-row"><span>文字大小</span><button data-action="text-size">${s.textSize===1?'標準':s.textSize===1.12?'放大':'更大'} · 點擊切換</button></div><div class="setting-row"><label for="sound-setting">開啟提示音</label><input id="sound-setting" type="checkbox" ${!s.muted?'checked':''}></div><div class="setting-row"><label for="music-setting">開啟背景音樂</label><input id="music-setting" type="checkbox" ${s.music?'checked':''}></div><div class="setting-row"><label for="motion-setting">減少轉場與場景動畫</label><input id="motion-setting" type="checkbox" ${s.reducedMotion?'checked':''}></div><p class="setting-text">進入故事後播放背景音樂。音樂與提示音可分開關閉。文字可放大，故事不會限時。</p><div class="button-row">${row('重看序章（保留收藏）','replay-prologue','secondary')}</div><h3>備份與轉移</h3><p class="fine">不同網址的存檔互不相通。可匯出備份，再於另一個版本匯入；不會移除這裡的紀錄。</p><div class="button-row">${row('匯出進度 JSON','export-save','secondary')}${row('匯入進度 JSON','import-save','secondary')}</div><div class="button-row">${row('清除故事進度與個人反思','ask-clear','danger secondary')}</div><p class="fine">只清除植物人照顧故事館的紀錄，保留原照護島的探索紀錄。</p>`,()=>{$('#sound-setting').addEventListener('change',e=>{engine.settings({muted:!e.target.checked});if(e.target.checked)cue('message');});$('#music-setting').addEventListener('change',e=>engine.settings({music:e.target.checked}));$('#motion-setting').addEventListener('change',e=>engine.settings({reducedMotion:e.target.checked}));},'閱讀與聲音');
+    const s=engine.state.settings;modal('照自己的步調閱讀',`<div class="setting-row"><span>文字大小</span><button data-action="text-size">${s.textSize===1?'標準':s.textSize===1.12?'放大':'更大'} · 點擊切換</button></div><div class="setting-row"><label for="sound-setting">開啟提示音</label><input id="sound-setting" type="checkbox" ${!s.muted?'checked':''}></div><div class="setting-row"><label for="music-setting">開啟背景音樂</label><input id="music-setting" type="checkbox" ${s.music?'checked':''}></div><div class="setting-row"><label for="motion-setting">減少轉場與場景動畫</label><input id="motion-setting" type="checkbox" ${s.reducedMotion?'checked':''}></div><p class="setting-text">進入故事後播放背景音樂。音樂與提示音可分開關閉。文字可放大，故事不會限時。</p><div class="button-row">${row('重看序章（保留收藏）','replay-prologue','secondary')}</div><h3>備份與轉移</h3><p class="fine">不同網址的存檔互不相通。可匯出備份，再於另一個版本匯入；不會移除這裡的紀錄。</p><div class="button-row">${row('匯出進度 JSON','export-save','secondary')}${row('匯入進度 JSON','import-save','secondary')}</div><div class="button-row">${row('清除故事進度與個人反思','ask-clear','danger secondary')}</div><p class="fine">只清除植物人照顧故事館的紀錄。</p>`,()=>{$('#sound-setting').addEventListener('change',e=>{engine.settings({muted:!e.target.checked});if(e.target.checked)cue('message');});$('#music-setting').addEventListener('change',e=>engine.settings({music:e.target.checked}));$('#motion-setting').addEventListener('change',e=>engine.settings({reducedMotion:e.target.checked}));},'閱讀與聲音');
   }
   function info(){
-    modal('說明與服務',`<div class="button-row">${row('短版數位展覽','short-exhibit')}<a class="secondary" href="../">回照護島</a><a class="secondary" href="${C.phone}">049-255-1119 找許先生</a><a class="secondary" href="${C.lineURL}" target="_blank" rel="noopener noreferrer">LINE 聯絡許先生</a></div>
-      <h3>關於這個故事</h3><p>《那一天以後》為虛構故事，人物姓名、人物示意及插畫仍待正式素材核對。生成插畫是場景與物件示意。照護情境與衛教文字待院內專業審核，正式展場照片與影片由策展方提供後接入。</p>`);
+    modal('說明與服務',`<div class="button-row">${row('短版數位展覽','short-exhibit')}<a class="secondary" href="${C.serviceURL}" target="_blank" rel="noopener noreferrer">認識創世的服務</a><a class="secondary" href="${C.phone}">049-255-1119 找許先生</a><a class="secondary" href="${C.lineURL}" target="_blank" rel="noopener noreferrer">LINE 聯絡許先生</a></div>
+      <h3>關於這個故事</h3><p>《那一天以後》為虛構故事，人物姓名、人物示意及插畫仍待正式素材核對。生成插畫是場景與物件示意。照護情境與衛教文字待院內專業審核，展場照片與影片由策展方提供。</p>`);
   }
   function pause(){
     if(!['scene','finale'].includes(engine.state.screen)){engine.state.prologueDone?engine.hub():engine.landing();return;}
-    modal('先在這裡停一下',`<p>目前讀到的位置、選擇和探索狀態都會自動保留。${engine.warning?'這個瀏覽器目前無法保存，離開頁面後可能遺失進度。':''}</p><div class="button-row">${row(engine.state.prologueDone?'回小創的房間':'回故事館','exit-room')}${row('繼續閱讀','close','secondary')}<a class="ghost" href="../">回照護島</a></div>`,null,'慢慢來，故事會等你');
+    modal('先在這裡停一下',`<p>目前讀到的位置、選擇和探索狀態都會自動保留。${engine.warning?'這個瀏覽器目前無法保存，離開頁面後可能遺失進度。':''}</p><div class="button-row">${row(engine.state.prologueDone?'回小創的房間':'回故事館','exit-room')}${row('繼續閱讀','close','secondary')}</div>`,null,'慢慢來，故事會等你');
   }
   function cue(kind){
     if(!kind||engine.state.settings.muted)return;
@@ -236,9 +236,9 @@
     'save-final-note'(){engine.editFinal($('#journal-value').value,$('#journal-pledge').value);toast('已儲存終章紀錄。');},
     'delete-final-note'(){engine.editFinal(null,'');$('#journal-value').value='';$('#journal-pledge').value='';toast('已清除選擇與約定。');},
     wind(){wind();},
-    help(){modal('我想提供一些幫助',`<p>可以從你方便的方式開始。認識創世草屯院的志工、發票捐贈與物資服務，或把展覽資訊分享給想了解的人。</p><a class="primary" href="../">探索照護島的公益行動</a>`);},
+    help(){modal('我想提供一些幫助',`<p>可以從你方便的方式開始。認識創世草屯院的志工、發票捐贈與物資服務，或把展覽資訊分享給想了解的人。</p><a class="primary" href="${CareExhibitData.campaign.donateURL}" target="_blank" rel="noopener noreferrer">前往創世基金會支持與植同行</a>`);},
     'text-size'(){const sizes=[1,1.12,1.25];engine.settings({textSize:sizes[(sizes.indexOf(engine.state.settings.textSize)+1)%3]});settings();},
-    'ask-clear'(){modal('清除這個故事館的紀錄？','<p>這會移除序章、故事選擇、個人反思與閱讀設定。原照護島的探索紀錄會保留。</p><div class="button-row">'+row('確定清除故事紀錄','confirm-clear','danger secondary')+row('先保留','close')+'</div>');},
+    'ask-clear'(){modal('清除這個故事館的紀錄？','<p>這會移除序章、故事選擇、個人反思與閱讀設定。</p><div class="button-row">'+row('確定清除故事紀錄','confirm-clear','danger secondary')+row('先保留','close')+'</div>');},
     'confirm-clear'(){if(engine.clear()){closeModal();toast('植物人照顧故事館紀錄已清除。');}else toast(engine.warning);},
   };
   function unlockMusic(event){

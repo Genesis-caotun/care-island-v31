@@ -3,7 +3,7 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
   const E=CareExhibitData;
   const photo=(file,alt,cls='')=>`<img class="${cls}" src="${E.media}${file}.webp" alt="${h(alt)}" decoding="async">`;
   const link=(href,label)=>`<a class="secondary" href="${h(href)}" target="_blank" rel="noopener noreferrer">${h(label)}</a>`;
-  const res=`<a class="secondary" href="../#care">認識創世的安養與到宅服務</a>`;
+  const res=`<a class="secondary" href="${CareStoryData.CONFIG.serviceURL}" target="_blank" rel="noopener noreferrer">認識創世的安養與到宅服務</a>`;
   const btn=(action,label,value='',extra='')=>`<button class="secondary" data-x="${action}" data-id="${h(value)}" ${extra}>${h(label)}</button>`;
   let short=false,area=null,frame=0,step=0,zoomItem=null,backItem=null;
   let page=null;
@@ -186,7 +186,7 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
     const {start,end,hours,venue,address}=exhibition;
     const selected=E.themes.find(([id])=>id===value);
     const headingId=inShortTour?'short-visit-invitation-title':'visit-invitation-title';
-    const dates=start.replaceAll('-','/')+'–'+end.slice(5).replaceAll('-','/');
+    const dates=start.replaceAll('-','/')+'–'+end.replaceAll('-','/');
     const directions='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(address);
     return `<aside class="finale-invitation" aria-labelledby="${headingId}">
       <p class="eyebrow">${archived?'實體展覽紀錄':'實體展覽邀請'}</p>
@@ -200,7 +200,7 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
   function nextEnding(){
     if(step<=1){step=2;show('把日常帶回生活',`${short&&draft().value?visitInvitation(draft().value,true):''}${E.shortClosing.map(x=>`<p>${x}</p>`).join('')}${btn('closing','繼續')}`);return;}
     if(step===2){step=3;show('與植同行',`${motto()}${btn('closing','完成參觀')}`);return;}
-    show('帶一份珍惜回去',`<p>你可以從想做的一件小事開始。</p>${short?visitInvitation(draft().value,true):''}<div class="button-row">${row('我的日常收藏冊','journal-open','secondary')}${short?'':btn('story','進入完整故事體驗')}${link(E.campaign.url,'參與與植同行')}<a class="secondary" href="../">回照護島</a></div>`);
+    show('帶一份珍惜回去',`<p>你可以從想做的一件小事開始。</p>${short?visitInvitation(draft().value,true):''}<div class="button-row">${row('我的日常收藏冊','journal-open','secondary')}${short?'':btn('story','進入完整故事體驗')}${link(E.campaign.url,'參與與植同行')}${link(CareStoryData.CONFIG.serviceURL,'認識創世的服務')}</div>`);
   }
   function motto(){
     return `<div class="x-motto"><p>${E.motto[0]}<br>${E.motto[1]}</p><strong>${E.campaign.name}</strong><small>${E.motto[2]}</small></div>`;

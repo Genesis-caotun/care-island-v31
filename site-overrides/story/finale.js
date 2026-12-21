@@ -119,7 +119,7 @@ window.CareFinale = function({D,engine,h,row,icon,modal,cue,main,download,exhibi
     }
     main.innerHTML=`<section class="final-scene ending-scene"><img class="final-bg" src="./assets/garden.webp" alt="">
       <article class="final-paper"><h1 tabindex="-1">把日常帶回生活</h1>${exhibit.visitInvitation(engine.state.valueChoice)}
-      <div class="ending-actions"><a class="secondary" href="../">回到照護島</a>${row('參觀數位展覽','exhibit','secondary')}${ext(C.walkURL,'參與 Walk for Life 與植同行')}${ext(CareExhibitData.campaign.donateURL,'我想提供一些幫助')}${row('重新開始','recollect','secondary')}</div></article></section>`;
+      <div class="ending-actions">${ext(C.serviceURL,'認識創世的服務')}${row('參觀數位展覽','exhibit','secondary')}${ext(C.walkURL,'參與 Walk for Life 與植同行')}${ext(CareExhibitData.campaign.donateURL,'我想提供一些幫助')}${row('重新開始','recollect','secondary')}</div></article></section>`;
   }
   function journal(){
     const state=engine.state;
@@ -210,7 +210,7 @@ window.CareFinale = function({D,engine,h,row,icon,modal,cue,main,download,exhibi
       ctx.fillStyle=shade;ctx.fillRect(x,72,heroWidth,heroHeight);
       ctx.restore();
     }
-    write('照護島・植物人照顧故事館',115,435,'600 31px '+sans,'#fff9e9');
+    write('植物人照顧故事館',115,435,'600 31px '+sans,'#fff9e9');
     write('我的日常收藏冊',540,607,'700 72px '+serif,ink,'center');
     rule(350,502,653,gold);
     rule(578,730,653,gold);
