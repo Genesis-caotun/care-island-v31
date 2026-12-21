@@ -119,7 +119,7 @@ window.CareFinale = function({D,engine,h,row,icon,modal,cue,main,download,exhibi
     }
     main.innerHTML=`<section class="final-scene ending-scene"><img class="final-bg" src="./assets/garden.webp" alt="">
       <article class="final-paper"><h1 tabindex="-1">把日常帶回生活</h1>${exhibit.visitInvitation(engine.state.valueChoice)}
-      <div class="ending-actions">${ext(C.serviceURL,'認識創世的服務')}${row('參觀數位展覽','exhibit','secondary')}${ext(C.walkURL,'參與 Walk for Life 與植同行')}${ext(CareExhibitData.campaign.donateURL,'我想提供一些幫助')}${row('重新開始','recollect','secondary')}</div></article></section>`;
+      <div class="ending-actions">${row('參觀數位展覽','exhibit','secondary')}${ext(C.walkURL,'參與 Walk for Life 與植同行')}${ext(CareExhibitData.campaign.donateURL,'我想提供一些幫助')}${row('重新開始','recollect','secondary')}</div></article></section>`;
   }
   function journal(){
     const state=engine.state;
