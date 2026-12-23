@@ -7,7 +7,7 @@
     bedside:'一張床旁的視野',
     media:'./exhibit-media/',
     video:{id:'Uti3luNScyY',watch:'https://youtu.be/Uti3luNScyY',embed:'https://www.youtube-nocookie.com/embed/Uti3luNScyY',captions:null},
-    exhibition:{start:'2026-12-01',end:'2027-02-28',hours:'10:00–16:00',venue:'國立中興大學在地關懷與創生基地',address:'南投市光明一路35號',mode:'auto'},
+    exhibition:{start:'2026-12-01',end:'2026-12-28',hours:'10:00–16:00',venue:'國立中興大學在地關懷與創生基地',address:'南投市光明一路35號',mode:'auto'},
     campaign:{name:'Walk for Life｜與植同行',url:'https://genesis-caotun.github.io/walk-for-life/',donateURL:'https://www.genesis.org.tw/contents/project_ct?branch=111&p_id=6718'},
     shortClosing:[
       '今天，透過'+theme+'，我們走近了植物人與照顧者的日常。',
@@ -79,7 +79,8 @@
     const parts=new Intl.DateTimeFormat('en',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);
     const part=type=>parts.find(x=>x.type===type).value;
     const day=[part('year'),part('month'),part('day')].join('-');
-    return day>exhibition.end?'archive':day<exhibition.start?'upcoming':'open';
+    const closeAt=Date.parse(exhibition.end+'T16:00:00+08:00');
+    return (Number.isFinite(closeAt)?date.getTime()>=closeAt:day>exhibition.end)?'archive':day<exhibition.start?'upcoming':'open';
   }
   const api=Object.freeze({...data,exhibitionMode});
   if(typeof module==='object'&&module.exports)module.exports=api;else root.CareExhibitData=api;
