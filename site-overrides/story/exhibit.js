@@ -117,7 +117,7 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
     show(zone.title,`<div class="x-tabs" aria-label="展區照片">${zone.frames.map((f,i)=>btn('frame',f[1],i,'aria-pressed="'+(i===index)+'"')).join('')}</div>
       <figure class="x-scene">${photo(file,title)}${founderTarget}${filmTargets}${spots.map(([key,label,x,y],i)=>`<button class="x-spot" style="--x:${x}%;--y:${y}%" data-x="item" data-id="${key}" aria-label="${h(label)}"><b>${i+1}</b><span>${h(label)}</span></button>`).join('')}</figure>
       ${films?`<div class="x-film-grid" aria-label="四張延伸影片介紹">${E.extendedFilms.map((f,i)=>`<button data-x="film" data-id="${i}" aria-label="放大：${h(f.title)}">${photo(f.file,'')}<span>${h(f.title)}</span></button>`).join('')}</div>`:''}
-      <div class="button-row">${id==='care'?btn('item','探索植物人的一天','day'):''}${btn('index','全部展區')}${short?row('留下我的展覽感想','x-reflect'):row('回完整故事','close')}</div>`,'area');
+      <div class="button-row">${id==='care'&&!short?btn('item','探索植物人的一天','day'):''}${btn('index','全部展區')}${short?row('留下我的展覽感想','x-reflect'):row('回完整故事','close')}</div>`,'area');
   }
   function openFilm(id){
     const film=E.extendedFilms[id];
