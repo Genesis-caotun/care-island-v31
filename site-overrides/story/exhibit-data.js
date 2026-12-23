@@ -55,12 +55,12 @@
     artworks:[{title:null},{title:null},{title:null}],
     areas:{
       reception:{title:'接待互動區',frames:[
-        ['02-reception','接待櫃台實景',[['service','創世服務與愛心碼919',46,60],['campaign','與植同行',74,34]]],
+        ['02-reception','接待櫃台實景',[['service','創世服務與捐贈碼919',46,60],['campaign','與植同行',74,34]]],
         ['01-vote-wall','五個生命價值投票箱', [['vote','留下個人的選擇',40,67]]],
         ['11-entrance-interior','入口內側',[['service','接待及服務資訊',78,78]]]
       ]},
       care:{title:'照護體驗區',frames:[
-        ['04-bedside','一張床旁的視野',[['bed','電動病床',42,79]]],
+        ['04-bedside','一張床旁的視野',[['bed','電動床',42,79]]],
         ['03-wheelchair-video','高背輪椅與影片',[]],
         ['05-extended-films','照護設備與延伸影片牌',[]]
       ]},

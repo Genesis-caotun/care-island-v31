@@ -35,12 +35,12 @@
   function solar(g,x,z,y,w=2.6){g.box(x,Y+y,z,w,.12,1.4,'#536f7b');for(let i=0;i<4;i++)g.box(x-w/2+.17+i*w/4,Y+y+.075,z,.035,.02,1.36,'#b2c6c4');g.box(x,Y+y+.075,z,w,.02,.04,'#b2c6c4');}
   function house(g,x,z,w,d,h,color){slab(g,x,z,w+.5,d+.5,0,.2);block(g,x,z,w,d,h);roof(g,x,z,w,d,1.7,color,h);door(g,x,z+d/2+.04);for(const side of [-1,1])pane(g,x+side*w*.31,z+d/2+.05,.85,.95,1.7);pane(g,x+w/2+.06,z,.8,.95,1.7,true);}
   const definitions=[
-    {id:'care',title:'安心安養院',note:'雙翼安養院・採光中庭・屋頂療癒花園',color:'#789b7b'},
-    {id:'home',title:'到宅服務站',note:'綠屋頂服務站・雨庇・出勤裝備',color:'#679e99'},
+    {id:'care',title:'植物人安養院',note:'雙翼安養院・採光中庭・屋頂療癒花園',color:'#789b7b'},
+    {id:'home',title:'到宅服務據點',note:'綠屋頂服務據點・雨庇・出勤裝備',color:'#679e99'},
     {id:'family',title:'家庭支持屋',note:'雙棟暖色小屋・連廊・家庭庭院',color:'#cd8867'},
     {id:'supply',title:'物資補給所',note:'斜頂倉庫・裝卸雨棚・分類物資',color:'#c48d5c'},
-    {id:'invoice',title:'發票小舖',note:'條紋雨棚・愛心發票筒・展示櫥窗',color:'#c39d54'},
-    {id:'volunteer',title:'志工集合所',note:'開放木構涼亭・集合桌・志工背心',color:'#b77758'},
+    {id:'invoice',title:'發票小舖',note:'條紋雨棚・愛心發票箱・展示櫥窗',color:'#c39d54'},
+    {id:'volunteer',title:'義工集合所',note:'開放木構涼亭・集合桌・義工背心',color:'#b77758'},
     {id:'education',title:'生命教育館',note:'書本形屋頂・通透展廊・故事角',color:'#739bab'},
     {id:'museum',title:'植物人照顧故事館',note:'紅瓦白牆・紅門・故事庭院（原創暫用建築）',color:'#bc725b'},
     {id:'corporate',title:'企業共好園',note:'綠建築・太陽能板・共好溫室',color:'#85a378'}

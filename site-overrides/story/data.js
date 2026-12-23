@@ -1,6 +1,6 @@
 'use strict';
 (function(root){
-  const CONFIG={version:3,moduleKey:'care-island-story-v2',title:'那一天以後',platform:'植物人照顧故事館',museum:'植物人照顧故事館',exhibitionTitle:'一張床旁的距離',exhibitionNameStatus:'已定案',videoURL:null,captionURL:null,knowledgeVersion:'S01-S02-review-2026-12-18',knowledgeApproved:false,stage:'V2 獨立審查試玩',finaleAvailable:false,serviceURL:'https://www.genesis.org.tw/contents/text?id=18',lineURL:'https://lin.ee/7tYGEBbI',phone:'tel:0492551119',motto:'因為理解，所以珍惜。因為珍惜，所以同行。'};
+  const CONFIG={version:3,moduleKey:'care-island-story-v2',title:'那一天以後',platform:'照護島 Care Island 2.0',museum:'植物人照顧故事館',exhibitionTitle:'一張床旁的距離',exhibitionNameStatus:'已定案',videoURL:null,captionURL:null,knowledgeVersion:'S01-S02-review-2026-12-24',knowledgeApproved:false,stage:'V2 獨立審查試玩',finaleAvailable:false,islandURL:'../',serviceURL:'../#care',lineURL:'https://lin.ee/7tYGEBbI',phone:'tel:0492551119',motto:'因為理解，所以珍惜。因為珍惜，所以同行。'};
   const chapters=[
     {id:'S01',title:'放學後的約定',theme:'自由行動',object:'球鞋',asset:'shoes',available:true,x:33.5,y:86.5,description:'那雙總是沾滿灰塵的鞋，記得放學以後的路。'},
     {id:'S02',title:'今天吃什麼？',theme:'品嘗美食',object:'便當盒',asset:'lunch',available:false,x:58.2,y:45.7,description:'一起吃飯的日子，也藏著平凡的幸福。'},
@@ -11,7 +11,7 @@
   const equipment=[
     {id:'wheelchair',name:'高背輪椅',description:'小創坐著時，背部也需要支撐。高背輪椅的椅背能承托軀幹，搭配合適的頭靠，還能支撐頭頸。照護團隊會依他的坐姿和身體狀況，評估哪一種輪椅適合他。',x:82,y:66},
     {id:'cushion',name:'擺位輔具',description:'躺久了，身體有些地方會一直受壓。擺位枕或軟墊能托住背部、手腳等需要支撐的地方，幫忙分散壓力。照護團隊也會留意小創的皮膚狀況與舒適度。',x:74,y:29},
-    {id:'bed',name:'電動病床',description:'爸爸來探望時，小創有時躺著休息，有時靠坐在床上。電動病床能調整背部和腿部床板的角度，讓照護團隊依小創當天的狀況，安排合適的休息姿勢。',x:34,y:67},
+    {id:'bed',name:'電動床',description:'爸爸來探望時，小創有時躺著休息，有時靠坐在床上。電動床能調整背部和腿部床板的角度，讓照護團隊依小創當天的狀況，安排合適的休息姿勢。',x:34,y:67},
     {id:'ramp',name:'無障礙通道',description:'離開床邊後，輪椅要過門、轉彎，到了還得有地方停。平整的地面、足夠的通行和迴轉空間，以及高低差處的坡道，讓兩個人能一起走完這段路。',x:52,y:86}
   ];
   const ACTIVITY={ball:'打球',drink:'買飲料',walk:'走路回家'};
@@ -30,7 +30,7 @@
     'S01-03':{bg:'home',place:'家門口',time:'回到家',view:'小創的日常',lines:[line('旁白','門一開，你用腳跟踩住鞋緣。左腳的鞋落在門邊，右腳的，滑到鞋櫃下面。'),line('爸爸','鞋子不要每次都亂丟啦。'),line('小創','等一下啦，我晚點再收。'),line('爸爸','先洗手。飯快好了。'),line('旁白','你應了一聲，襪子踩過涼涼的地板。那雙鞋，一前一後地留在門口。')],next:'S01-04'},
     'S01-04':{bg:'shoes',place:'那雙球鞋',time:'後來',view:'兩個時間之間',transition:true,lines:[line('旁白','鞋櫃下面，還留著一道淡淡的鞋印。'),line('旁白','後來，有很長一段時間，那雙鞋，安靜地留在了原地。')],next:'S01-05'},
     'S01-05':{bg:'home',place:'家門口',time:'一段時間以後',view:'爸爸的視角',lines:c=>[line('旁白','爸爸蹲下來，把鞋櫃下面的那隻球鞋，慢慢拿了出來。'),line('爸爸','又踢到這裡。'),line('旁白','他用布擦過鞋面。鞋帶一長一短，他解開，再重新穿好。'),line('爸爸',({ball:'以前常常沾滿球場的灰塵，洗完沒幾天又髒了。',drink:'以前叫他早點回家，他總會順路去買杯飲料。',walk:'他有時候就沿著街道慢慢走回來。'})[c.activity]||'這雙鞋，先整理好。'),line('爸爸','這雙先留著吧。'),line('旁白','他把兩隻鞋並在一起，鞋尖朝著門。手停了一下，才站起來。')],next:'S01-06'},
-    'S01-06':{bg:'care',place:'小創的床旁',time:'一個天氣很好的日子',view:'爸爸的視角',lines:[line('爸爸','今天的天氣很好，想陪他出去看看。'),line('旁白','想陪他出去走走。先選個地方吧。')],interaction:'equipment',next:'S01-07'},
+    'S01-06':{bg:'care',place:'小創的床旁',time:'一個天氣很好的日子',view:'爸爸的視角',lines:[line('爸爸','今天天氣很好，想帶他出去逛逛。'),line('旁白','想陪他出去走走。先選個地方吧。')],interaction:'equipment',next:'S01-07'},
     'S01-07':{bg:'garden',place:'一起停留的地方',time:'一會兒，就好',view:'爸爸的視角',lines:(c,i)=>[line('爸爸',({garden:'這裡有樹蔭，坐一會兒吧。',window:'窗邊也有風。你看，葉子動了。',door:'就在門邊停一下。今天的光，曬得到這裡。'})[i.purpose]||'這裡有樹蔭，坐一會兒吧。'),line('爸爸','以前總叫你早點回家。今天，我們慢慢來。'),line('旁白','遠處有人走過，鞋底在地面上輕輕響了幾聲。'),line('旁白','爸爸沒有急著等一句回答，只是把椅子挪近了一點。')],next:'S01-08'},
     'S01-08':{bg:'garden',place:'留給自己的一句話',time:'回到自己的日常',view:'你的視角',lines:[line('旁白','有沒有一個地方，是你想親自去走走的？')],interaction:'reflection'}
   };

@@ -76,8 +76,8 @@ window.CareV3UI = function({D,engine,h,row,icon,modal,cue,main,download}){
     }
     if(!engine.updateModule(key,value))return;
     if(kind==='access'){
-      const {title,text,resources}=D.access[value];
-      const links=resources.map(([url,name])=>`<a class="secondary" href="${h(url)}" target="_blank" rel="noopener noreferrer">${h(name)}</a>`).join('');
+      const {title,text,places}=D.access[value];
+      const links=places.map(([id,name])=>`<a class="secondary" href="../#${h(id)}" target="_blank" rel="noopener noreferrer">${h(name)}</a>`).join('');
       modal(title,`<p>${h(text)}</p><div class="button-row">${links}${engine.canAdvance?row('繼續故事','continue-participation'):row('回去看其他項目（還有'+(Object.keys(D.access).length-engine.moduleValue().length)+'項）','close')}</div>`);
     }
     if(kind==='visit')document.querySelector('#visit-line')?.focus({preventScroll:true});

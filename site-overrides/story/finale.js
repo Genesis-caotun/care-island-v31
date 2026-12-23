@@ -21,7 +21,7 @@ window.CareFinale = function({D,engine,h,row,icon,modal,cue,main,download,exhibi
   const visits={
     life:{
       title:'小創現在的生活',
-      intro:'小創住在安養院，由照護團隊和家人一起照顧他的日常。創世也會走進仍在家照顧的家庭。',
+      intro:'小創住在安養院，由照護團隊照顧他的日常。創世也會走進仍在家照顧的家庭。',
       sections:[
         ['植物人安養','護理、照顧與社工團隊依個別需要安排日常起居、營養、復健與家庭支持。'],
         ['免費到宅服務','團隊到家中評估需要，提供原床泡澡、傷口照護、照護諮詢，也協助家屬連結適合的社福資源。']
@@ -39,7 +39,7 @@ window.CareFinale = function({D,engine,h,row,icon,modal,cue,main,download,exhibi
     },
     room:{
       title:'看看創世草屯安養院',
-      intro:'這是創世基金會第一間自行興建的安養院。跟著照片看看草屯院，以及長期照護需要哪些空間、設備和人力。',
+      intro:'這裡是創世基金會草屯植物人安養院。跟著照片看看院民生活的環境，以及長期照護需要哪些空間、設備和人力。',
       image:'<figure class="final-visit-photo"><img src="./assets/caotun-care-home.webp" width="1440" height="810" alt="創世基金會草屯安養院外觀及院區草地空拍照"><figcaption>創世草屯安養院實景</figcaption></figure>',
       sections:[
         ['空間與設備','安養空間需要留出床旁照護與移位動線。電動照護床、氣墊床和輪椅等設備，依院民需求評估使用。'],
@@ -119,7 +119,7 @@ window.CareFinale = function({D,engine,h,row,icon,modal,cue,main,download,exhibi
     }
     main.innerHTML=`<section class="final-scene ending-scene"><img class="final-bg" src="./assets/garden.webp" alt="">
       <article class="final-paper"><h1 tabindex="-1">把日常帶回生活</h1>${exhibit.visitInvitation(engine.state.valueChoice)}
-      <div class="ending-actions">${row('參觀數位展覽','exhibit','secondary')}${ext(C.walkURL,'參與 Walk for Life 與植同行')}${ext(CareExhibitData.campaign.donateURL,'我想提供一些幫助')}${row('重新開始','recollect','secondary')}</div></article></section>`;
+      <div class="ending-actions"><a class="secondary" href="../">回到照護島</a>${row('參觀數位展覽','exhibit','secondary')}${ext(C.walkURL,'參與 Walk for Life 與植同行')}${ext(CareExhibitData.campaign.donateURL,'我想提供一些幫助')}${row('重新開始','recollect','secondary')}</div></article></section>`;
   }
   function journal(){
     const state=engine.state;
@@ -210,7 +210,7 @@ window.CareFinale = function({D,engine,h,row,icon,modal,cue,main,download,exhibi
       ctx.fillStyle=shade;ctx.fillRect(x,72,heroWidth,heroHeight);
       ctx.restore();
     }
-    write('植物人照顧故事館',115,435,'600 31px '+sans,'#fff9e9');
+    write('照護島・植物人照顧故事館',115,435,'600 31px '+sans,'#fff9e9');
     write('我的日常收藏冊',540,607,'700 72px '+serif,ink,'center');
     rule(350,502,653,gold);
     rule(578,730,653,gold);

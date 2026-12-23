@@ -3,7 +3,7 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
   const E=CareExhibitData;
   const photo=(file,alt,cls='')=>`<img class="${cls}" src="${E.media}${file}.webp" alt="${h(alt)}" decoding="async">`;
   const link=(href,label)=>`<a class="secondary" href="${h(href)}" target="_blank" rel="noopener noreferrer">${h(label)}</a>`;
-  const res=`<a class="secondary" href="${CareStoryData.CONFIG.serviceURL}" target="_blank" rel="noopener noreferrer">認識創世的安養與到宅服務</a>`;
+  const res=`<a class="secondary" href="../#care">認識創世的安養與到宅服務</a>`;
   const btn=(action,label,value='',extra='')=>`<button class="secondary" data-x="${action}" data-id="${h(value)}" ${extra}>${h(label)}</button>`;
   let short=false,area=null,frame=0,step=0,zoomItem=null,backItem=null;
   let page=null;
@@ -117,7 +117,7 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
     show(zone.title,`<div class="x-tabs" aria-label="展區照片">${zone.frames.map((f,i)=>btn('frame',f[1],i,'aria-pressed="'+(i===index)+'"')).join('')}</div>
       <figure class="x-scene">${photo(file,title)}${founderTarget}${filmTargets}${spots.map(([key,label,x,y],i)=>`<button class="x-spot" style="--x:${x}%;--y:${y}%" data-x="item" data-id="${key}" aria-label="${h(label)}"><b>${i+1}</b><span>${h(label)}</span></button>`).join('')}</figure>
       ${films?`<div class="x-film-grid" aria-label="四張延伸影片介紹">${E.extendedFilms.map((f,i)=>`<button data-x="film" data-id="${i}" aria-label="放大：${h(f.title)}">${photo(f.file,'')}<span>${h(f.title)}</span></button>`).join('')}</div>`:''}
-      <div class="button-row">${id==='care'?(short?link(CareStoryData.CONFIG.serviceURL,'探索植物人的一天'):btn('item','探索植物人的一天','day')):''}${btn('index','全部展區')}${short?row('留下我的展覽感想','x-reflect'):row('回完整故事','close')}</div>`,'area');
+      <div class="button-row">${id==='care'?btn('item','探索植物人的一天','day'):''}${btn('index','全部展區')}${short?row('留下我的展覽感想','x-reflect'):row('回完整故事','close')}</div>`,'area');
   }
   function openFilm(id){
     const film=E.extendedFilms[id];
@@ -129,7 +129,7 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
       </figure><div class="button-row">${link(film.url,'前往 YouTube 觀看')}</div>`,'film');
   }
   const equipment={
-    bed:['電動病床','04-bedside','以專業照護需要安排床面與姿勢。'],
+    bed:['電動床','04-bedside','以專業照護需要安排床面與姿勢。'],
     mattress:['氣墊床','04-bedside','展出床面與照護輔具。配置由照護團隊依個別需要評估。'],
     physio:['化痰機','04-bedside','呼吸道照護相關設備，應由專業人員按個別照護計畫評估。'],
     suction:['抽痰機','05-extended-films','現場設備展示，實際照護由專業人員評估。'],
@@ -144,7 +144,7 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
     const equip=equipment[key];
     if(equip){show(equip[0],`${gallery(equip[1],equip[0])}<p>${equip[2]}</p><p class="fine">設備介紹待院內專業核定。</p>${back()}`);return;}
     const content={
-      service:()=>['接待與公益行動',`${gallery('02-reception','展場接待櫃台')}<p>電子發票愛心碼 <strong>919</strong></p>${res}`],
+      service:()=>['接待與公益行動',`${gallery('02-reception','展場接待櫃台')}<p>電子發票捐贈碼 <strong>919</strong></p>${res}`],
       campaign:()=>[E.campaign.name,`<p>透過走路關心植物人與長期照顧家庭。活動方式與期程請見與植同行。</p>${link(E.campaign.url,'查看與植同行活動資訊')}`],
       video:()=>['第一視角影片',video('wheelchair')+btn('back','略過影片，繼續探索')],
       day:()=>['植物人的一天',clock()],
@@ -200,7 +200,7 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
   function nextEnding(){
     if(step<=1){step=2;show('把日常帶回生活',`${short&&draft().value?visitInvitation(draft().value,true):''}${E.shortClosing.map(x=>`<p>${x}</p>`).join('')}${btn('closing','繼續')}`);return;}
     if(step===2){step=3;show('與植同行',`${motto()}${btn('closing','完成參觀')}`);return;}
-    show('帶一份珍惜回去',`<p>你可以從想做的一件小事開始。</p>${short?visitInvitation(draft().value,true):''}<div class="button-row">${row('我的日常收藏冊','journal-open','secondary')}${short?'':btn('story','進入完整故事體驗')}${link(E.campaign.url,'參與與植同行')}${link(CareStoryData.CONFIG.serviceURL,'認識創世的服務')}</div>`);
+    show('帶一份珍惜回去',`<p>你可以從想做的一件小事開始。</p>${short?visitInvitation(draft().value,true):''}<div class="button-row">${row('我的日常收藏冊','journal-open','secondary')}${short?'':btn('story','進入完整故事體驗')}${link(E.campaign.url,'參與與植同行')}<a class="secondary" href="../">回照護島</a></div>`);
   }
   function motto(){
     return `<div class="x-motto"><p>${E.motto[0]}<br>${E.motto[1]}</p><strong>${E.campaign.name}</strong><small>${E.motto[2]}</small></div>`;
@@ -214,7 +214,7 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
     if(x==='frame'){renderArea(area,Number(id));return;}
     if(x==='item'){item(id);return;}
     if(x==='back'){if(!goBack('area'))area?renderArea(area,frame):index();return;}
-    if(x==='founder'){show('創辦人的藝術世界',`<figure class="x-founder-poster">${photo('founder-intro','創辦人曹慶簡介：一根棉花棒，畫出生命的風景')}</figure>`,'founder');return;}
+    if(x==='founder'){show('創辦人的藝術世界',`<figure class="x-founder-poster">${photo('founder-intro','創辦人曹慶簡介：一根棉花棒，畫出生命的風景')}</figure><p>創辦人曹慶以棉花棒代替畫筆，描繪山水風景，並透過公益畫展為植物人籌募服務經費。</p>`,'founder');return;}
     if(x==='film'){openFilm(Number(id));return;}
     if(x==='closing'){if(step===1)saveVote(document.querySelector('#x-vote-form'));nextEnding();return;}
     if(x==='story'){returnStory();return;}

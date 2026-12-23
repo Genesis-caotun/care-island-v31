@@ -40,7 +40,7 @@
       const ids=this.model.places.map(p=>p.id),colors=['#8ba57b','#c9b08b','#d2a58b','#9db7b1','#f2e9d3','#a7b98a','#7d9b8b'];
       const population=36;
       return Array.from({length:population},(_,i)=>{
-        const cargo=i%5===0,role=cargo?'補給志工':i%7===0?'照顧團隊':i%6===0?'探視家屬':i%3===0?'社區志工':'同行旅人';
+        const cargo=i%5===0,role=cargo?'補給義工':i%7===0?'照顧團隊':i%6===0?'探視家屬':i%3===0?'社區義工':'同行旅人';
         const from=cargo?'supply':role==='照顧團隊'?'care':ids[i%ids.length];
         const person={id:i,role,cargo,from,to:null,route:null,distance:0,waiting:0,speed:1.65+this.rand()*.9,size:.97+this.rand()*.19,color:role==='照顧團隊'?'#f2ebd8':colors[i%colors.length],skin:i%4===0?'#c49a78':'#dfbb94',hair:['#6b5845','#4e4a40','#81705c'][i%3],hat:cargo||i%8===0,step:this.rand()*TAU,walking:true,lane:i%2?.24:-.24,heading:0,x:0,z:0};
         person.to=this.chooseDestination(person,from);person.route=route(this.model.network,from,person.to);person.distance=person.route.length*((i/population+this.rand()*.13)%1);Object.assign(person,pointOnRoute(person.route,person.distance,person.lane));return person;
