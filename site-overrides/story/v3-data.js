@@ -138,7 +138,7 @@
       places:[['education','認識生命教育館']]
     },
     share:{
-      title:'捐贈發票物資',image:'support/plan',
+      title:'捐贈發票、物資',image:'support/plan',
       text:'結帳時可用捐贈碼 919 捐電子發票，也可以捐紙本發票或申請設置發票箱。若想捐尿布、清潔用品等物資，請先跟草屯院確認目前需要的品項、規格和保存期限。',
       places:[['invoice','前往發票小舖'],['supply','前往物資補給所']]
     },
