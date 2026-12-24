@@ -97,12 +97,12 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
   function open(isShort=false){
     short=isShort;area=null;frame=0;step=0;backItem=null;zoomItem=null;page=null;history.length=0;
     show('走進展館',`${heading()}<figure class="x-entry">${photo('09-exterior-entrance','展館大門入口實景與創世基金會招牌')}<button class="primary" data-x="enter">從大門進入參觀</button></figure>
-      <div class="button-row">${btn('wide','查看展館外觀')}${short?'':btn('story','回完整故事體驗')}</div>`,'entrance');
+      <div class="button-row">${short?'':btn('story','回完整故事體驗')}</div>`,'entrance');
   }
   function index(){
     area=null;
     show('選一個展區',`<div class="x-index">${Object.entries(E.areas).map(([key,zone])=>`<button data-x="area" data-id="${key}">${photo(zone.frames[0][0],zone.frames[0][1])}<strong>${zone.title}</strong></button>`).join('')}</div>
-      <div class="button-row">${btn('entrance','回入口')}${short?row('留下我的展覽感想','x-reflect'):row('回完整故事','close')}</div>`,'index');
+      <div class="button-row">${btn('entrance','回入口')}${short?btn('finish-tour','參觀完畢'):row('回完整故事','close')}</div>`,'index');
   }
   function renderArea(id,index=0){
     const zone=E.areas[id];
@@ -117,7 +117,7 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
     show(zone.title,`<div class="x-tabs" aria-label="展區照片">${zone.frames.map((f,i)=>btn('frame',f[1],i,'aria-pressed="'+(i===index)+'"')).join('')}</div>
       <figure class="x-scene">${photo(file,title)}${founderTarget}${filmTargets}${spots.map(([key,label,x,y],i)=>`<button class="x-spot" style="--x:${x}%;--y:${y}%" data-x="item" data-id="${key}" aria-label="${h(label)}"><b>${i+1}</b><span>${h(label)}</span></button>`).join('')}</figure>
       ${films?`<div class="x-film-grid" aria-label="四張延伸影片介紹">${E.extendedFilms.map((f,i)=>`<button data-x="film" data-id="${i}" aria-label="放大：${h(f.title)}">${photo(f.file,'')}<span>${h(f.title)}</span></button>`).join('')}</div>`:''}
-      <div class="button-row">${id==='care'&&!short?btn('item','探索植物人的一天','day'):''}${btn('index','全部展區')}${short?row('留下我的展覽感想','x-reflect'):row('回完整故事','close')}</div>`,'area');
+      <div class="button-row">${id==='care'&&!short?btn('item','探索植物人的一天','day'):''}${btn('index','全部展區')}${short?'':row('回完整故事','close')}</div>`,'area');
   }
   function openFilm(id){
     const film=E.extendedFilms[id];
@@ -149,14 +149,14 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
       video:()=>['第一視角影片',video('wheelchair')+btn('back','略過影片，繼續探索')],
       day:()=>['植物人的一天',clock()],
       cards:()=>['九張知識掛牌',`<div class="x-cards">${E.knowledge.map(([q,a],i)=>`<details><summary><span>${String(i+1).padStart(2,'0')}</span>${h(q)}</summary><div class="x-card-answer"><p>${h(a)}</p></div></details>`).join('')}</div>`],
-      paint:()=>['創辦人三幅畫作',`${gallery('06-founder-art','創辦人三幅畫作的展場展示照')}<p>可放大觀看三幅作品的展示照。</p><ul>${E.artworks.map((it,i)=>`<li>第 ${i+1} 幅 · ${h(it.title||'作品名稱待提供')}</li>`).join('')}</ul>`],
+      paint:()=>['創辦人三幅棉棒畫作',`${gallery('06-founder-art','創辦人三幅棉棒畫作的展場展示照')}<p>可放大觀看三幅作品的展示照。</p><ul>${E.artworks.map((it,i)=>`<li>第 ${i+1} 幅 · ${h(it.title||'作品名稱待提供')}</li>`).join('')}</ul>`],
       history:()=>['40週年沿革及拉報',`${gallery('07-history','40週年沿革拉報與展區照片')}<p class="fine">拉報全文與清晰原檔待提供。</p>`],
       beyond:()=>['一張床之外的故事',`<p>照顧從床旁延伸到日常，也牽動著照顧家庭。一同認識陪伴與支持。</p>${res}<p class="fine">本區正式展示文字待提供。</p>`],
       extended:()=>['四張延伸影片介紹',`${gallery('05-extended-films','四張延伸影片牌的展場照片')}<ol>${E.extendedFilms.map((f,i)=>`<li>${h(f.title||'延伸影片 '+(i+1))} · ${f.url?link(f.url,'觀看影片'):'名稱與網址待提供'}</li>`).join('')}</ol>`],
-      vote:()=>['你最捨不得失去什麼？',`${gallery('01-vote-wall','五個實體生命價值投票箱')}${voteEditor()}`]
+      vote:()=>['你最捨不得失去什麼？',`${gallery('01-vote-wall','五個實體生命價值投票箱')}${ballot()}`]
     };
     if(!content[key])return;
-    const [title,body]=content[key]();show(title,body+back());
+    const [title,body]=content[key]();show(title,body+back()+(short&&key==='vote'?btn('finish-tour','參觀完畢'):''));
   }
   function clock(){
     return `<p>點選一項照護任務，看看它在日常裡的意義。</p>
@@ -177,8 +177,54 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
       <button class="primary" type="submit">保存到日常收藏冊</button><span role="status" id="x-vote-status"></span></form>`;
   }
   function ideas(theme){return (theme?.slice(3)||['找一點時間陪伴身邊的人。','留一小段時間做喜歡的事。']).map(s=>btn('sample-pledge',s,s)).join('');}
-  function reflect(){
-    step=1;show('你想帶走哪一段日常？',`${voteEditor()}<div class="button-row">${btn('closing','繼續到結語')}${btn('index','返回展區')}</div>`);
+  function ballot(){
+    return `<fieldset class="x-ballot"><legend>最捨不得失去的日常</legend>
+      <p>每點一次算一票。只送出選項、時間與隨機票號，票數不公開。</p>
+      <div class="x-options">${E.themes.map(([id,name,color])=>btn('cast',name,id,'style="--tint:'+color+'"')).join('')}</div>
+      <p role="status" aria-live="polite"></p></fieldset>`;
+  }
+  const queue='caotun-2026:pending:';
+  const sending=new Set();
+  let retryTimer;
+  async function send(ticket,status){
+    const key=queue+ticket.id;
+    if(sending.has(key))return;
+    sending.add(key);
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+    try{
+      const result=await fetch(E.ballotURL,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
+        signal:controller.signal,body:JSON.stringify({id:ticket.id,choice:ticket.choice,time:ticket.time})});
+      const ack=await result.json();
+      if(!result.ok||ack.ok!==true||ack.id!==ticket.id)throw Error('unconfirmed');
+      try{localStorage.removeItem(key)}catch{}
+      if(status?.dataset.ticket===ticket.id)status.textContent='已投給「'+E.themes.find(t=>t[0]===ticket.choice)[1]+'」，謝謝你！';
+    }catch{
+      let saved=false;try{saved=!!localStorage.getItem(key)}catch{}
+      if(status?.dataset.ticket===ticket.id)status.textContent=saved?'尚未確認收票，連線恢復後會自動重送。':'未確認收票，無法暫存，請稍後再試。';
+      if(saved){clearTimeout(retryTimer);retryTimer=setTimeout(flush,60000);}
+    }finally{clearTimeout(timer);sending.delete(key);}
+  }
+  function flush(){
+    let keys;try{keys=Object.keys(localStorage).filter(k=>k.startsWith(queue))}catch{return;}
+    for(const key of keys){
+      try{
+        const t=JSON.parse(localStorage.getItem(key));
+        if(t&&key===queue+t.id&&E.themes.some(x=>x[0]===t.choice))send(t,document.querySelector('.x-ballot [role=status]'));
+      }catch{}
+    }
+  }
+  function cast(element,id){
+    const theme=E.themes.find(t=>t[0]===id);
+    if(!theme)return;
+    const box=element.closest('.x-ballot'),status=box.querySelector('[role=status]');
+    const ticket={id:crypto.randomUUID(),choice:id,time:new Date().toISOString()};
+    try{localStorage.setItem(queue+ticket.id,JSON.stringify(ticket))}catch{}
+    engine.saveExhibit(id,engine.state.exhibitNote,engine.state.exhibitPledge);
+    box.querySelectorAll('[data-voted]').forEach(b=>b.removeAttribute('data-voted'));
+    element.setAttribute('data-voted','');
+    status.dataset.ticket=ticket.id;
+    status.textContent='正在送出「'+theme[1]+'」…';
+    send(ticket,status);
   }
   function visitInvitation(value=null,inShortTour=false){
     const {title,exhibition,exhibitionMode}=E;
@@ -216,7 +262,9 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
     if(x==='back'){if(!goBack('area'))area?renderArea(area,frame):index();return;}
     if(x==='founder'){show('創辦人的藝術世界',`<figure class="x-founder-poster">${photo('founder-intro','創辦人曹慶簡介：一根棉花棒，畫出生命的風景')}</figure><p>創辦人曹慶以棉花棒代替畫筆，描繪山水風景，並透過公益畫展為植物人籌募服務經費。</p>`,'founder');return;}
     if(x==='film'){openFilm(Number(id));return;}
-    if(x==='closing'){if(step===1)saveVote(document.querySelector('#x-vote-form'));nextEnding();return;}
+    if(x==='cast'){cast(element,id);return;}
+    if(x==='finish-tour'){step=0;nextEnding();return;}
+    if(x==='closing'){nextEnding();return;}
     if(x==='story'){returnStory();return;}
     if(x==='task'){
       const task=E.careTasks[Number(id)];
@@ -227,9 +275,9 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
       return;
     }
     if(x==='sample-note'||x==='sample-pledge'){const t=document.querySelector(x==='sample-note'?'#x-note':'#x-pledge');t.value=id;t.focus();return;}
-    if(x==='wide'||x==='zoom'){
-      zoomItem=x==='zoom'?backItem:null;
-      const image=photo(x==='wide'?'10-exterior-wide':id,'展場照片放大');
+    if(x==='zoom'){
+      zoomItem=backItem;
+      const image=photo(id,'展場照片放大');
       show('展場照片放大',`<div class="x-enlarged">${image}</div>${btn('zoom-back','返回')}`);
     }
     if(x==='zoom-back'&&!goBack()){zoomItem?item(zoomItem):open(short);}
@@ -239,6 +287,7 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
     return engine.saveExhibit(new FormData(form).get('lifeValue'),form.querySelector('#x-note').value,form.querySelector('#x-pledge').value);
   }
   function bind(){
+    window.addEventListener('online',flush);flush();
     document.addEventListener('click',e=>{
       const playButton=e.target.closest('[data-x-play]');if(playButton){play(playButton);return;}
       const button=e.target.closest('button[data-x]');if(button)selectAction(button);
@@ -253,6 +302,6 @@ window.CareExhibit=function({engine,h,row,modal,returnStory}){
       e.target.querySelector('#x-vote-status').textContent=' 已儲存在這個裝置。';
     });
   }
-  return {open,reflect,bind,video,motto,heading,voteEditor,goBack,visitInvitation};
+  return {open,bind,video,motto,heading,voteEditor,goBack,visitInvitation};
 };
 

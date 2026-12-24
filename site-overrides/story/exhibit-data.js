@@ -2,6 +2,7 @@
 (function(root){
   const theme='一張床旁的距離';
   const data={
+    ballotURL:'https://caotun-care-votes.timandkenspecial.chatgpt.site/vote',
     theme,
     title:theme+'｜植物人照顧故事展',
     bedside:'一張床旁的視野',
@@ -56,19 +57,19 @@
     areas:{
       reception:{title:'接待互動區',frames:[
         ['02-reception','接待櫃台實景',[['service','創世服務與捐贈碼919',46,60],['campaign','與植同行',74,34]]],
-        ['01-vote-wall','五個生命價值投票箱', [['vote','留下個人的選擇',40,67]]],
+        ['01-vote-wall','五個生命價值投票箱', [['vote','投下我的一票',40,67]]],
         ['11-entrance-interior','入口內側',[['service','接待及服務資訊',78,78]]]
       ]},
       care:{title:'照護體驗區',frames:[
         ['04-bedside','一張床旁的視野',[['bed','電動床',42,79]]],
         ['03-wheelchair-video','高背輪椅與影片',[]],
-        ['05-extended-films','照護設備與延伸影片牌',[]]
+        ['05-extended-films','照護設備',[]]
       ]},
       knowledge:{title:'知識探索區',frames:[
         ['08-knowledge','實體知識掛牌',[['cards','翻開九張知識掛牌',53,64]]]
       ]},
       genesis:{title:'創世故事區',frames:[
-        ['06-founder-art','創辦人三幅畫作',[]],
+        ['06-founder-art','創辦人三幅棉棒畫作',[]],
         ['07-history','40週年沿革與拉報',[]],
         ['05-extended-films','四張延伸影片介紹',[]]
       ]}

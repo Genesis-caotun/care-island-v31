@@ -92,3 +92,12 @@
 }
 .x-film-grid img { display:block;width:100%;height:auto;border-radius:4px; }
 .x-film-grid span { color:#293f35;padding:0 4px 4px;font-size:15px;line-height:1.5; }
+
+.x-ballot{margin:1rem 0;border:0;padding:0;min-width:0}
+.x-ballot legend{font-weight:700;font-size:1.1em}
+.x-options{display:flex;flex-wrap:wrap;gap:.55rem}
+.x-options button[data-x]{flex:1 1 7.5em;min-height:3.25rem;background:var(--tint);border:1px solid #28483b38;border-radius:12px;box-shadow:0 3px 0 #28483b26;color:#233e35;font-weight:bold;font-size:1rem}
+.x-options button[data-voted]{outline:3px solid #355642;outline-offset:-3px}
+.x-options button[data-voted]::before{content:'✓ '}
+.x-options button:focus-visible{outline:3px solid #164474;outline-offset:2px}
+.x-ballot [role=status]{min-height:1.6em;font-weight:bold;margin:.7em 0}

@@ -50,7 +50,6 @@
     const close=$('#dialog-close');close.hidden=false;close.setAttribute('aria-label','關閉視窗');
     if(!dialog.open)dialog.showModal();syncMusic();bind?.();close.focus({preventScroll:true});
   }
-  const museumSVG=`<svg class="museum-emblem" viewBox="0 0 480 320" aria-hidden="true"><ellipse cx="240" cy="276" rx="222" ry="30" fill="#96a783" opacity=".35"/><path d="M44 254h392l-27 29H70Z" fill="#c2b18d"/><path d="M72 141h336v115H72Z" fill="#f6ecd8" stroke="#b8bba1" stroke-width="3"/><path d="m43 140 77-80h240l77 80Z" fill="#ac5b43" stroke="#815540" stroke-width="4"/><path d="m120 60 31-24h171l38 24Z" fill="#bd7454"/><path d="M184 257V153h112v104" fill="#985442" stroke="#e9d7b6" stroke-width="8"/><path d="M240 155v100" stroke="#d6ad83" stroke-width="3"/><circle cx="226" cy="205" r="4" fill="#f2d693"/><circle cx="252" cy="205" r="4" fill="#f2d693"/><path d="M99 170h58v55H99Zm224 0h58v55h-58Z" fill="#9ebabc" stroke="#d4d2b8" stroke-width="7"/><path d="M128 170v55m225-55v55" stroke="#e9e0c6" stroke-width="5"/><path d="M166 151h148" stroke="#bd8f62" stroke-width="8"/><path d="M204 115v-17l36 9 36-9v17l-36 10Z" fill="#eee5c8"/><path d="M240 108v18" stroke="#bca079" stroke-width="2"/><path d="M180 260h120v10H180Zm-12 10h144v11H168Z" fill="#e8ddc1"/><path d="M54 213q-38-65 2-89 44 11 11 89Zm374 0q-38-65 2-89 44 11 11 89Z" fill="#7f9d71"/><path d="M58 209v51m373-51v51" stroke="#9e835d" stroke-width="7"/></svg>`;
   function landing(){
     const started=engine.state.prologueDone||engine.state.active;
     main.innerHTML=`<section class="landing"><div class="landing-copy"><p class="eyebrow">A STORY ABOUT EVERYDAY LIFE</p><h1>${h(C.title)}<small>小創的五段日常</small></h1><p class="landing-lead">有些事迫不及待，<br>有些事，總想留到明天。<br>讓我們從一個平凡的星期一開始。</p><div class="button-row"><div class="x-mode-option">${row(started?'繼續完整故事':'完整故事體驗','begin')}<small>約 20–35 分鐘 · 小創的五段日常</small></div><div class="x-mode-option">${row('短版數位展覽','short-exhibit','secondary')}<small>約 5–10 分鐘 · 直接走進展場</small></div></div></div><div class="landing-art"><img class="landing-room" src="./assets/hub-room-v2.webp" alt="原創暫用插畫：晨光灑進小創的房間"><div class="chapter-seal">那一天<br>以前</div><div class="art-caption"><small>那一天以前</small><strong>今天，大概也和昨天<br>差不多吧。</strong></div></div></section>`;
@@ -94,7 +93,6 @@
       art+=`<div class="chat-shell" aria-label="故事聊天室"><header>${h(n.place)} <time>21:36</time></header><div class="chat-history">${[...prior,...lines.slice(0,r.line+1)].map(m=>`<p class="chat-bubble ${m.speaker==='小創'?'outgoing':''}" style="--role:${D.colors[D.role(m.speaker)]}"><b>${h(m.speaker)}</b><br>${h(m.text)}</p>`).join('')}</div></div>`;
     }
     if(n.dreamRecall)art+=`<aside class="x-dream-recall" aria-label="小創的夢想筆記"><strong>小創寫下的三件事</strong><ol>${(r.interactionState.values.dreams||[]).map(id=>`<li>${image('dream/'+id)}<span>${h(D.dreams[id])}</span></li>`).join('')}</ol></aside>`;
-    if(bg==='museum')art=museumSVG;
     if(bg==='phone')art='<div class="phone-scene" aria-hidden="true"><small>06:55　朋友的訊息</small><div class="phone-message">欸，今天考試你有讀嗎？<small>剛剛</small></div></div>';
     if(n.interaction==='equipment'&&end&&r.interactionState.purpose)art=`<div class="equipment-art" aria-label="四項支持設備">${D.equipment.map(e=>`<button class="equipment-hotspot ${r.interactionState.equipment.includes(e.id)?'explored':''}" style="--x:${e.x}%;--y:${e.y}%" data-equipment="${e.id}" aria-label="探索${e.name}${r.interactionState.equipment.includes(e.id)?'，已探索':''}"><span>${r.interactionState.equipment.includes(e.id)?'✓ ':''}${e.name}</span></button>`).join('')}</div>`;
     if(['S01-03','S01-05'].includes(r.sceneId))art+=`<div class="shoe-insert" aria-label="球鞋特寫"><img src="./${h(picture)}" alt="原創暫用插畫：${r.sceneId==='S01-05'?'爸爸整理後並排的球鞋':'回家時一前一後散落的球鞋'}"></div>`;
@@ -225,7 +223,7 @@
     'replay-finale'(){finale.resetMotto();engine.startFinale(true);},
     'reveal-ending'(){finale.showActions();},
     'short-exhibit'(){exhibit.open(true);},
-    'x-reflect'(){exhibit.reflect();},
+
     'delete-exhibit-note'(){engine.saveExhibit(null);journal();toast('展覽紀錄已刪除。');},
     'skip-value'(){engine.stepFinale({value:null,pledge:''});},
     'skip-pledge'(){const note=$('#full-note')?.value||'';if(note)engine.saveExhibit(engine.state.finale.value,note,'');engine.stepFinale({pledge:''});},
