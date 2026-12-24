@@ -39,7 +39,7 @@ window.CareFinale = function({D,engine,h,row,icon,modal,cue,main,download,exhibi
     },
     room:{
       title:'看看創世草屯安養院',
-      intro:'這裡是創世基金會草屯植物人安養院。跟著照片看看院民生活的環境，以及長期照護需要哪些空間、設備和人力。',
+      intro:'這是創世基金會第一間自建的安養院。跟著照片看看院民生活的環境，以及長期照護需要哪些空間、設備和人力。',
       image:'<figure class="final-visit-photo"><img src="./assets/caotun-care-home.webp" width="1440" height="810" alt="創世基金會草屯安養院外觀及院區草地空拍照"><figcaption>創世草屯安養院實景</figcaption></figure>',
       sections:[
         ['空間與設備','安養空間需要留出床旁照護與移位動線。電動照護床、氣墊床和輪椅等設備，依院民需求評估使用。'],
