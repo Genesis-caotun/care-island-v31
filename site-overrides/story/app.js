@@ -215,10 +215,16 @@
     },
     'recollect'(){
       if(!engine.state.finalDone||engine.state.screen!=='ending')return;
-      modal('重新開始故事？','<p>五件物品會重新開放，第六扇門會暫時鎖上。已寫下的反思、約定與展覽紀錄會保留。</p><div class="button-row">'+row('開始新一輪','confirm-recollect')+row('先保留目前進度','close','secondary')+'</div>');
+      modal('重新開始故事？','<p>將回到故事館首頁，從序章重新開始。這會清除本機的故事進度、收藏冊、反思、約定、展覽紀錄與閱讀設定，無法復原。照顧島進度與已送出的票不受影響。</p><div class="button-row">'+row('開始新一輪','confirm-recollect')+row('先保留目前進度','close','secondary')+'</div>');
     },
     'confirm-recollect'(){
-      if(engine.recollect()){closeModal();main.querySelector('h1')?.focus({preventScroll:true});toast('五件物品已重新開放。');}
+      if(!engine.recollect()){toast(engine.warning||'無法重新開始，請再試一次。');return;}
+      const url=new URL(location.href);
+      url.searchParams.delete('mode');
+      url.hash='';
+      history.scrollRestoration='manual';
+      history.replaceState(null,'',url);
+      location.reload();
     },
     'replay-finale'(){finale.resetMotto();engine.startFinale(true);},
     'reveal-ending'(){finale.showActions();},

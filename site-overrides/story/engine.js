@@ -132,10 +132,7 @@
       hub(){this.state.screen=this.state.prologueDone?'hub':'landing';this.state.active=null;this.emit();}
       recollect(){
         if(!this.state.finalDone||this.state.screen!=='ending'||!this.canUnlock)return false;
-        for(const id of ids)this.state.stories[id]={completed:false,reflection:this.state.stories[id].reflection||''};
-        Object.assign(this.state,{drafts:{},lastCompleted:null,finalDone:false,finale:null});
-        this.hub();
-        return true;
+        return this.clear();
       }
       startStory(id,replay=false){if(!D.chapters.find(c=>c.id===id)?.available||!story(id)?.start||!this.state.prologueDone||this.state.stories[id]?.completed)return false;if(replay||!this.state.drafts[id])this.state.drafts[id]={...emptyRecord(first(id)),reflection:this.state.stories[id].reflection||''};this.state.active=id;this.state.screen='scene';this.emit();return true;}
       next(){if(!this.scene)return false;if(!this.atEnd){this.record.line++;this.emit();return true;}if(!this.canAdvance)return false;const next=this.scene.next;if(next==='HUB'){this.state.prologueDone=true;this.state.active=null;this.state.screen='hub';}else{if(!D.scenes[next])return false;this.record.sceneId=next;this.record.line=0;}this.emit();return true;}
